@@ -109,10 +109,10 @@ const COMP = {
     [22, 6, 'Recruit cost in Influence'], [22, 30, 'Where it can be recruited (site icons)'], [84, 6, 'Unit Level'], [76, 43, 'Armor'], [78, 57, 'Resistances'],
     [10, 62, 'Name'], [7, 72, 'Abilities: choose one per activation'], [9, 90, 'Mana icon: pay that mana to use the ability']] } },
   'unit-offer': { pics: [['unit-back', 'Regular Unit back']] },
-  'armor': { anat: { img: 'enemy', cap: 'Enemy token (Ironclads)', pts: [[36, 10, 'Armor'], [9, 32, 'Attack'], [35, 90, 'Fame for defeating it']] } },
-  'attack': { anat: { img: 'enemy', cap: 'Enemy token (Ironclads)', pts: [[9, 32, 'Enemy Attack value (the icon shows its element)'], [36, 10, 'Enemy Armor']] } },
+  'armor': { anat: { img: 'enemy', cap: 'Enemy token (Ironclads)', pts: [[37, 14, 'Armor'], [13, 34, 'Attack'], [37, 86, 'Fame for defeating it']] } },
+  'attack': { anat: { img: 'enemy', cap: 'Enemy token (Ironclads)', pts: [[13, 34, 'Enemy Attack value (the icon shows its element)'], [37, 14, 'Enemy Armor']] } },
   'enemy-token': { pics: [['token-backs', 'Backs: Orcs, Keep, Mage Tower, Dungeon/Tomb, Draconum, City'], ['rampaging', 'Rampaging enemies, back and face']], anat: { img: 'enemy', cap: 'Enemy token (Ironclads)', pts: [
-    [36, 10, 'Armor'], [82, 12, 'Resistances and defensive abilities sit next to Armor'], [9, 32, 'Attack (icon colour shows Fire, Ice or Cold Fire)'], [95, 40, 'Special abilities'], [35, 90, 'Fame for defeating it']] } },
+    [37, 14, 'Armor'], [79, 16, 'Resistances and defensive abilities sit next to Armor'], [13, 34, 'Attack (icon colour shows Fire, Ice or Cold Fire)'], [90, 41, 'Special abilities'], [37, 86, 'Fame for defeating it']] } },
   'rampaging': { pics: [['rampaging', 'Orc Marauders (green) and Draconum (red)'], ['site-orc-marauders', 'Orc Marauders card'], ['site-rampaging-draconum', 'Draconum card']] },
   'orcs': { pics: [['rampaging', 'Green Orc tokens'], ['site-orc-marauders', 'Site Description card']] },
   'draconum': { pics: [['rampaging', 'Red Draconum tokens'], ['site-rampaging-draconum', 'Site Description card']] },
