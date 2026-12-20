@@ -97,8 +97,9 @@ textarea{min-height:110px}
 .term{display:inline;padding:0 2px;margin:0;border:0;border-bottom:2px dotted var(--red);background:none;color:var(--red);font-weight:700;cursor:pointer;font-size:inherit;line-height:inherit}
 img.ic{width:1.35em;height:1.35em;vertical-align:-.3em;object-fit:contain}
 table.terr{border-collapse:collapse;margin:8px 0;font-size:16px;min-width:260px}
-table.terr td,table.terr th{border:1px solid #b9995e;padding:4px 10px;text-align:left}
+table.terr td,table.terr th{border:1px solid #b9995e;padding:4px 10px;text-align:left;vertical-align:middle}
 table.terr th{background:#3b2212;color:#f6e3b8}
+table.terr .tn{display:flex;align-items:center;gap:8px}table.terr .hx{width:44px;height:auto;margin:-2px 0;display:block}table.terr .hx+.hx{margin-left:-6px}
 table.terr td.now{background:#ffe7a6;font-weight:700}
 .order li{display:flex;align-items:center;gap:10px;margin:8px 0}
 .order li span{flex:1;font-weight:700}
@@ -146,6 +147,7 @@ table.terr td.now{background:#ffe7a6;font-weight:700}
 .anat-row{display:flex;gap:16px;align-items:flex-start;flex-wrap:wrap}
 .anat-img{position:relative;flex:0 1 300px;max-width:100%}
 .anat-img img{display:block;width:100%;border-radius:6px;box-shadow:0 2px 8px #0006}
+.alines{position:absolute;inset:0;width:100%;height:100%;pointer-events:none;overflow:visible}.alines line{stroke:#8e1c12;stroke-width:1;stroke-linecap:round}.alines line.halo{stroke:#f3dfae;stroke-width:2.2}.alines circle{fill:#8e1c12;stroke:#f3dfae;stroke-width:.4}
 .pin{position:absolute;transform:translate(-50%,-50%);width:26px;height:26px;border-radius:50%;background:#8e1c12;color:#fff;font:700 14px/22px Cinzel,serif;text-align:center;border:2px solid #f3dfae;box-shadow:0 1px 4px #000a}
 .anat ol{flex:1 1 200px;margin:0;padding-left:0;list-style:none;counter-reset:a}
 .anat li{counter-increment:a;position:relative;padding:4px 0 4px 34px;min-height:26px}

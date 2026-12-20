@@ -46,7 +46,7 @@ function md(text, g, noAuto) {
 function terrainTable(g) {
   const night = g && g.round ? isNight(g) : null;
   return '<table class="terr"><tr><th>Terrain</th><th>Day</th><th>Night</th></tr>' +
-    TERRAIN.map(r => '<tr><td>' + r.t + '</td><td class="' + (night === false ? 'now' : '') + '">' + r.day + '</td><td class="' + (night === true ? 'now' : '') + '">' + r.night + '</td></tr>').join('') +
+    TERRAIN.map(r => '<tr><td><span class="tn">' + (r.hex || []).map(h => '<img class="hx" alt="" src="assets/hex/' + h + '.webp">').join('') + '<span>' + r.t + '</span></span></td><td class="' + (night === false ? 'now' : '') + '">' + r.day + '</td><td class="' + (night === true ? 'now' : '') + '">' + r.night + '</td></tr>').join('') +
     '</table>';
 }
 function refBtns(refs) {
@@ -99,7 +99,7 @@ function vHome() {
 
 /* New game: content, players, scenario */
 function newDraft() {
-  return { boxes: ['base', 'lost', 'krang', 'tezla'], players: [{ name: 'Player 1', hero: '' }], scenario: '', noDummy: false, combatLevel: 'Daring', raceLevel: 'Fair' };
+  return { boxes: ['base'], players: [{ name: 'Player 1', hero: '' }], scenario: '', noDummy: false, combatLevel: 'Daring', raceLevel: 'Fair' };
 }
 function vNew() {
   const d = S.draft || (S.draft = newDraft());
@@ -360,10 +360,19 @@ function compEx(id) {
   const c = typeof COMP !== 'undefined' && COMP[id]; if (!c || !c.ex) return '';
   return '<div class="anat"><h3>Example' + (c.ex.length > 1 ? 's' : '') + '</h3>' + c.ex.map(([f, title, text]) => '<div class="ex"><button class="zoom" data-zoom="' + f + '" aria-label="Enlarge ' + esc(title) + '"><img alt="" src="assets/c/' + f + '.webp"></button><div><b class="ext">' + esc(title) + '</b><p>' + text + '</p></div></div>').join('') + '</div>';
 }
+function anatLines(a) {
+  const ar = a.ar || 1, H = 100 * ar; let l = '';
+  a.pts.forEach(p => (p[3] || []).forEach(t => {
+    const x1 = p[0], y1 = p[1] * ar, x2 = t[0], y2 = t[1] * ar, d = Math.hypot(x2 - x1, y2 - y1) || 1, sx = x1 + (x2 - x1) * 4.2 / d, sy = y1 + (y2 - y1) * 4.2 / d;
+    const xy = ' x1="' + sx + '" y1="' + sy + '" x2="' + x2 + '" y2="' + y2 + '"';
+    l += '<line class="halo"' + xy + '/><line' + xy + (p[4] ? ' marker-end="url(#ah)"' : '') + '/>' + (p[4] ? '' : '<circle cx="' + x2 + '" cy="' + y2 + '" r="1.1"/>');
+  }));
+  return l ? '<svg class="alines" viewBox="0 0 100 ' + H + '" aria-hidden="true"><defs><marker id="ah" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="4" markerHeight="4" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="#8e1c12" stroke="#f3dfae" stroke-width="1.2"/></marker></defs>' + l + '</svg>' : '';
+}
 function compAnat(id) {
   const c = typeof COMP !== 'undefined' && COMP[id]; if (!c || !c.anat) return '';
   const a = c.anat;
-  return '<div class="anat"><h3>Anatomy' + (a.cap ? ' · <span>' + esc(a.cap) + '</span>' : '') + '</h3><div class="anat-row"><div class="anat-img"><img alt="" src="assets/c/' + a.img + '.webp">' +
+  return '<div class="anat"><h3>Anatomy' + (a.cap ? ' · <span>' + esc(a.cap) + '</span>' : '') + '</h3><div class="anat-row"><div class="anat-img"><img alt="" src="assets/c/' + a.img + '.webp">' + anatLines(a) +
     a.pts.map((p, i) => '<span class="pin" style="left:' + p[0] + '%;top:' + p[1] + '%">' + (i + 1) + '</span>').join('') + '</div><ol>' +
     a.pts.map(p => '<li>' + esc(p[2]) + '</li>').join('') + '</ol></div></div>';
 }

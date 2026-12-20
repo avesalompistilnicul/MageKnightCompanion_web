@@ -31,14 +31,14 @@ const HEROES = [
 ];
 
 const TERRAIN = [
-  { t: 'Plains', day: 2, night: 2 },
-  { t: 'Hills', day: 3, night: 3 },
-  { t: 'Forest', day: 3, night: 5 },
-  { t: 'Wasteland', day: 4, night: 4 },
-  { t: 'Desert', day: 5, night: 3 },
-  { t: 'Swamp', day: 5, night: 5 },
-  { t: 'City space', day: 2, night: 2 },
-  { t: 'Lake, Mountain', day: '✕', night: '✕' }
+  { t: 'Plains', hex: ['plains'], day: 2, night: 2 },
+  { t: 'Hills', hex: ['hills'], day: 3, night: 3 },
+  { t: 'Forest', hex: ['forest'], day: 3, night: 5 },
+  { t: 'Wasteland', hex: ['wasteland'], day: 4, night: 4 },
+  { t: 'Desert', hex: ['desert'], day: 5, night: 3 },
+  { t: 'Swamp', hex: ['swamp'], day: 5, night: 5 },
+  { t: 'City space', hex: ['city'], day: 2, night: 2 },
+  { t: 'Lake, Mountain', hex: ['lake', 'mountain'], day: '✕', night: '✕' }
 ];
 
 /* ---------- Glossary ---------- */
