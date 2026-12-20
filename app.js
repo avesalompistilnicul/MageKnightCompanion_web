@@ -347,7 +347,7 @@ function filterGlossary() {
 let ovEl = null;
 function compPics(id) {
   const c = typeof COMP !== 'undefined' && COMP[id]; if (!c || !c.pics) return '';
-  return '<div class="pics">' + c.pics.map(([f, cap]) => '<figure><button class="zoom" data-zoom="' + f + '" aria-label="Enlarge ' + esc(cap) + '"><img alt="" src="assets/c/' + f + '.webp"></button><figcaption>' + esc(cap) + '</figcaption></figure>').join('') + '</div>';
+  return '<div class="pics">' + c.pics.map(([f, cap, sz]) => '<figure' + (sz ? ' class="' + sz + '"' : '') + '><button class="zoom" data-zoom="' + f + '" aria-label="Enlarge ' + esc(cap) + '"><img alt="" src="assets/c/' + f + '.webp"></button><figcaption>' + esc(cap) + '</figcaption></figure>').join('') + '</div>';
 }
 function openCombatDemo() {
   if (document.querySelector('.demoov')) return;

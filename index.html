@@ -74,9 +74,9 @@ textarea{min-height:110px}
 .dots button.done{background:#c9a868}
 .card{display:grid;grid-template-columns:minmax(0,1fr);border:3px solid var(--frame);border-radius:8px;overflow:hidden;background:var(--parch) url(assets/art/parchment.webp);background-size:1024px;box-shadow:0 0 0 2px #a07a3c inset,0 8px 28px #0009}
 .card .art{position:relative;overflow:hidden;height:clamp(220px,34vh,360px);background:#1b120a;border-bottom:3px solid var(--frame)}.card .art::before{content:'';position:absolute;inset:-30px;background:var(--img) center/cover;filter:blur(22px) brightness(.5) saturate(1.1)}.card .art img{position:relative;display:block;height:100%;width:100%;object-fit:contain;-webkit-mask:linear-gradient(90deg,transparent,#000 6%,#000 94%,transparent);mask:linear-gradient(90deg,transparent,#000 6%,#000 94%,transparent)}.card .art.logo{background:#e9d6a6}.card .art.logo::before{display:none}.card .art.logo img{-webkit-mask:none;mask:none}
-.card .body{padding:18px clamp(16px,3vw,30px) 22px}
+.card .body{padding:18px clamp(16px,3vw,30px) 22px;font-size:18.5px}
 .card .head{display:flex;gap:14px;align-items:center;margin-bottom:8px}
-.card .head img{width:56px;height:56px;object-fit:contain;flex:none;filter:drop-shadow(0 2px 2px #0006)}
+.card .head img{width:72px;height:72px;object-fit:contain;flex:none;filter:drop-shadow(0 2px 2px #0006)}
 .card .sub{color:var(--soft);font-style:italic;margin-top:4px}
 .card ul{margin:10px 0 0;padding-left:22px}
 .card li{margin:6px 0}
@@ -136,7 +136,7 @@ table.terr td.now{background:#ffe7a6;font-weight:700}
 .log .r{display:flex;justify-content:space-between;gap:10px;flex-wrap:wrap}
 @media (prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important}}
 @media (max-width:600px){.bar .ttl{font-size:15px}.card .art{height:200px}}
-.pics{display:flex;flex-wrap:wrap;gap:12px;margin:4px 0 12px}
+.pics{display:flex;flex-wrap:wrap;justify-content:center;gap:12px;margin:4px 0 12px}.pics figure.full{flex-basis:100%}.pics figure.full .zoom{width:fit-content;margin:0 auto}.pics figure.sm img{max-height:90px}
 .pics figure{margin:0;flex:0 1 auto;max-width:100%;text-align:center}
 .pics .zoom{all:unset;cursor:zoom-in;display:block;background:#f3e3bb;border:2px solid var(--frame);border-radius:6px;padding:6px;box-shadow:0 2px 6px #0005}
 .pics img{display:block;width:auto;height:auto;max-width:100%;max-height:170px;margin:0 auto}
