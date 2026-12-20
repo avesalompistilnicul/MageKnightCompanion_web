@@ -59,8 +59,8 @@ function setupSteps(g) {
     refs: [['core', 3, 'Fame and Reputation board']] });
 
   steps.push({ title: 'Enemy and Ruin tokens', icon: 'orcs',
-    body: 'Sort the round enemy tokens and hexagonal ruins tokens by their backs into seven face down piles, with room for a discard pile next to each. If a pile runs out, reshuffle its discards.',
-    list: ['Green: [[orcs|Orc Marauders]] (rampaging)', 'Gray: [[keep|Keep]] garrisons', 'Violet: [[magetower|Mage Tower]] defenders', 'Brown: dungeon monsters', 'Red: [[draconum|Draconum]]', 'White: [[city|City]] garrisons', 'Yellow hexes: [[ruins|Ancient Ruins]]',
+    body: 'Sort the round [[enemy-token|enemy tokens]] and hexagonal [[ruins|Ruins tokens]] by their backs into seven face down piles, with room for a discard pile next to each. If a pile runs out, reshuffle its discards.',
+    list: ['Green: [[orcs|Orc Marauders]] (rampaging)', 'Gray: [[keep|Keep]] garrisons', 'Violet: [[magetower|Mage Tower]] defenders', 'Brown: monsters for [[dungeon|Dungeons]], [[tomb|Tombs]], [[monsterden|Monster Dens]] and [[spawning|Spawning Grounds]]', 'Red: [[draconum|Draconum]]', 'White: [[city|City]] garrisons', 'Yellow hexes: [[ruins|Ancient Ruins]]',
       s.tezla ? 'Shades of Tezla: sort the faction tokens of the required faction(s) into separate piles (put a mana token next to each pile to tell them apart). Shuffle the two sets of [[faction-token|faction tokens]] face down.' : null].filter(Boolean),
     refs: [['core', 3, 'Enemy and Ruin token piles']] });
 
