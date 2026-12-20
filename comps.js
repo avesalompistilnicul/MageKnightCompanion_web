@@ -29,6 +29,12 @@ Object.assign(TERMS, {
       '<b>Artifacts.</b> Basic effect: play it for free and keep it (it returns to your deck as usual). Stronger effect: free of mana, but the Artifact is <b>thrown away</b> (removed from the game) after use. Banner Artifacts can instead be assigned to a Unit.<br><br>' +
       '<b>Wounds</b> cannot be played at all. Cards with the same effect stack: their values add up.',
     ref: ['walk', 7, 'To play a card, you reveal it from your hand'] },
+  'regular-unit': { t: 'Regular Units', cat: 'Components',
+    x: 'Unit cards with a <b>silver back</b>, levels I and II. At setup the [[unit-offer|Unit offer]] is made only of Regular Units (players + 2). Recruit one at a site that matches a recruit icon on the left of the card, paying its cost in Influence.',
+    ref: ['core', 3, 'Regular Unit deck and Elite Unit deck'] },
+  'elite-unit': { t: 'Elite Units', cat: 'Components',
+    x: 'Unit cards with a <b>gold back</b>, levels III and IV: stronger and more expensive. When the Unit offer is refreshed at the end of a Round and at least one Core tile has been revealed, deal Elite and Regular Units alternately (Elite first). In a conquered white City you can also pay 2 Influence to add an Elite Unit to the offer. Some scenarios leave them out.',
+    ref: ['core', 5, 'Units are separated into two decks'] },
   'enemy-token': { t: 'Enemy tokens', cat: 'Components',
     x: 'Round tokens for enemies, sorted by back colour: green (Orc Marauders), grey (Keep garrisons), violet (Mage Tower garrisons), brown (Dungeon and Tomb monsters), red (Draconum), white (City garrisons). Draw them face down; reveal when the rules say so.',
     ref: ['walk', 10, 'The number at the top is'] },
@@ -108,6 +114,8 @@ const COMP = {
   'unit': { pics: [['unit-back', 'Regular Unit back'], ['unit', 'Peasants'], ['unit-activate', 'Activating a Unit: put a Command token on it']], anat: { img: 'unit-resist', cap: 'Unit card (Guardian Golems)', pts: [
     [22, 6, 'Recruit cost in Influence'], [22, 30, 'Where it can be recruited (site icons)'], [84, 6, 'Unit Level'], [76, 43, 'Armor'], [78, 57, 'Resistances'],
     [10, 62, 'Name'], [7, 72, 'Abilities: choose one per activation'], [9, 90, 'Mana icon: pay that mana to use the ability']] } },
+  'regular-unit': { pics: [['unit-back', 'Regular Unit back (silver)'], ['unit', 'Front: Peasants, level I']] },
+  'elite-unit': { pics: [['elite-back', 'Elite Unit back (gold)'], ['elite-unit', 'Front: Fire Golems, level III']], anat: { img: 'elite-unit', cap: 'Elite Unit card (Fire Golems)', pts: [[19, 5, 'Cost in Influence to recruit'], [90, 8, 'Level (III and IV are Elite)'], [9, 36, 'Where it can be recruited'], [78, 44, 'Armor'], [89, 56, 'Resistances'], [25, 68, 'Ability'], [12, 87, 'Ability that costs mana (colour shown)']] } },
   'unit-offer': { pics: [['unit-back', 'Regular Unit back']] },
   'armor': { anat: { img: 'enemy', cap: 'Enemy token (Ironclads)', pts: [[37, 14, 'Armor'], [13, 34, 'Attack'], [37, 86, 'Fame for defeating it']] } },
   'attack': { anat: { img: 'enemy', cap: 'Enemy token (Ironclads)', pts: [[13, 34, 'Enemy Attack value (the icon shows its element)'], [37, 14, 'Enemy Armor']] } },
@@ -174,3 +182,4 @@ const AUTOLINK = [
   [/player area/i, 'player-area'],
   [/Ruins tokens?/i, 'ruins'],
 ];
+if (COMP.unit && COMP.unit.anat) COMP['regular-unit'].anat = COMP.unit.anat;

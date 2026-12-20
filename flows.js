@@ -74,7 +74,7 @@ function setupSteps(g) {
     refs: [['core', 3, 'Spells deck and Spell offer']] });
 
   steps.push({ title: 'Units and the Unit offer', icon: 'village',
-    body: 'Shuffle the Regular (silver back) and Elite (gold back) Unit decks separately. Reveal <b>' + unitCount(g) + '</b> Regular Units as the [[unit-offer|Unit offer]] (real players + 2' + (unitCount(g) > n + 2 ? ', +1 for this scenario' : '') + ').',
+    body: 'Shuffle the [[regular-unit|Regular]] (silver back) and [[elite-unit|Elite]] (gold back) Unit decks separately. Reveal <b>' + unitCount(g) + '</b> Regular Units as the [[unit-offer|Unit offer]] (real players + 2' + (unitCount(g) > n + 2 ? ', +1 for this scenario' : '') + ').',
     list: [g.scenario === 'first-recon' ? 'Elite Units are not used. For a first game make sure at least one Unit shows the village icon on its left side; otherwise reshuffle and deal again.' : null,
       g.scenario === 'conquer-hold' ? 'Remove the level IV (city-only) Units from the Elite deck.' : null,
       s.relic ? 'Remove the Elite Units that can only be recruited in cities.' : null,
