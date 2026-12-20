@@ -114,8 +114,8 @@ const COMP = {
   'enemy-token': { pics: [['token-backs', 'Backs: Orcs, Keep, Mage Tower, Dungeon/Tomb, Draconum, City'], ['rampaging', 'Rampaging enemies, back and face']], anat: { img: 'enemy', cap: 'Enemy token (Ironclads)', pts: [
     [37, 14, 'Armor'], [79, 16, 'Resistances and defensive abilities sit next to Armor'], [13, 34, 'Attack (icon colour shows Fire, Ice or Cold Fire)'], [90, 41, 'Special abilities'], [37, 86, 'Fame for defeating it']] } },
   'rampaging': { pics: [['rampaging', 'Orc Marauders (green) and Draconum (red)'], ['site-orc-marauders', 'Orc Marauders card'], ['site-rampaging-draconum', 'Draconum card']] },
-  'orcs': { pics: [['rampaging', 'Green Orc tokens'], ['site-orc-marauders', 'Site Description card']] },
-  'draconum': { pics: [['rampaging', 'Red Draconum tokens'], ['site-rampaging-draconum', 'Site Description card']] },
+  'orcs': { pics: [['orc-tokens', 'Orc Marauder tokens, back and face'], ['site-orc-marauders', 'Site Description card']] },
+  'draconum': { pics: [['draconum-tokens', 'Draconum tokens, back and face'], ['site-rampaging-draconum', 'Site Description card']] },
   'ruins': { pics: [['ruins', 'Ruins tokens: back, an encounter, an altar'], ['site-ruins', 'Site Description card']] },
   'dungeon': { pics: [['site-dungeon', 'Site Description card'], ['monster', 'Brown monster tokens']] },
   'tomb': { pics: [['site-tomb', 'Site Description card'], ['monster', 'Brown monster tokens']] },
