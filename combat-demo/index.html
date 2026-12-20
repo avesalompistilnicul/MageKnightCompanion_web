@@ -1,0 +1,436 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Mage Knight combat walkthrough</title>
+<meta name="claude:search" content="An interactive, step-by-step animated walkthrough of one Mage Knight combat from start to finish. Tovak provokes two rampaging orcs, then the page plays each phase: Ranged and Siege, Block, Assign Damage and Attack, showing which cards are played, how mana is paid and how every Attack, Block and damage total is worked out. Tap the glowing piece or Next to advance, tap any card or token to zoom it. Board-game tutorial with card and token art on a wooden table.">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@600;800&family=Alegreya:ital,wght@0,400;0,600;0,700;1,400&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light;--parch:#efe1bf;--ink:#2a1a0d;--soft:#5b4128;--red:#8e1c12;--red2:#b3271a;--frame:#2e1b0e;--gold:#c08a2c;--ok:#2f6b2a;
+  --safe-t:env(safe-area-inset-top,0px);--safe-b:env(safe-area-inset-bottom,0px)}
+*{box-sizing:border-box;min-width:0}
+html,body{height:100%;margin:0}
+body{color:var(--ink);font:17px/1.45 Alegreya,Georgia,serif;background:#1a0f07;overflow:hidden;-webkit-tap-highlight-color:transparent;display:flex;flex-direction:column}
+button{font:inherit;color:inherit}
+h1,h2,.cz{font-family:Cinzel,Georgia,serif;font-weight:800;margin:0;line-height:1.1}
+.bar{display:flex;align-items:center;gap:10px;padding:calc(var(--safe-t) + 8px) 14px 8px;background:linear-gradient(#2a170b,#3b2212);color:#f3e2bb;border-bottom:3px solid var(--gold);flex:none}
+.bar h1{font-size:19px;flex:1;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.bar button{min-height:44px;min-width:44px;padding:0 12px;border:1px solid #8a6533;border-radius:10px;background:#4a2c15;color:#f6e7c4;font-weight:600;cursor:pointer}
+#close{display:none}
+.phases{display:flex;gap:4px;overflow-x:auto;padding:6px 10px;background:#24140a;flex:none;scrollbar-width:none}
+.phases span{flex:none;padding:5px 12px;border-radius:99px;font:700 14px Alegreya,serif;color:#c9ad7a;border:1px solid #5a3d1d;transition:.3s}
+.phases span.on{background:var(--red);color:#fff4dc;border-color:#e0a54a;box-shadow:0 0 12px #b3271a99}
+.phases span.done{color:#8f7550;text-decoration:line-through}
+.wrap{flex:1;display:grid;grid-template-columns:minmax(0,1fr) 360px;min-height:0}
+@media (orientation:portrait),(max-width:900px){.wrap{grid-template-columns:minmax(0,1fr);grid-template-rows:auto minmax(0,1fr)}}
+#view{position:relative;overflow:hidden;background:#120b06 url(img/table-wood.webp) center/cover;touch-action:pan-y}
+@media (orientation:portrait),(max-width:900px){#view{aspect-ratio:3/2;max-height:62vh}}
+#stage{position:absolute;left:0;top:0;width:1200px;height:800px;transform-origin:0 0}
+.layer{position:absolute;inset:0;transition:opacity .9s,transform 1.1s cubic-bezier(.5,0,.2,1)}
+#map{transform-origin:600px 300px}
+#map .frame{position:absolute;left:125px;top:-35px;width:1906px;height:1300px;transform:scale(.5);transform-origin:0 0}
+#map .frame img{position:absolute;filter:drop-shadow(0 8px 16px #000a)}
+.hexring{position:absolute;width:170px;height:170px;margin:-85px 0 0 -85px;border-radius:50%;border:5px solid #ffd15c;box-shadow:0 0 24px #ffb300,inset 0 0 24px #ffb30088;opacity:0;transition:.5s}
+.hexring.red{border-color:#ff5a3c;box-shadow:0 0 26px #ff3b1f,inset 0 0 20px #ff3b1f88}
+.hexring.on{opacity:1;animation:pulse 1.4s infinite}
+.path{position:absolute;height:6px;background:repeating-linear-gradient(90deg,#ffd15c 0 14px,transparent 14px 24px);transform-origin:0 50%;opacity:0;transition:.5s;filter:drop-shadow(0 0 4px #000)}
+.path.on{opacity:1}
+.zone{position:absolute;border:2px dashed #fff1cf99;border-radius:14px;color:#fff6e0;text-shadow:0 1px 3px #000,0 0 8px #000;font:800 16px Cinzel,serif;padding:6px 10px;background:#0000001f;transition:opacity .6s}
+.el{position:absolute;left:0;top:0;transition:transform .9s cubic-bezier(.45,0,.2,1),width .9s,height .9s,opacity .7s,filter .5s;will-change:transform;cursor:pointer}
+.el img{width:100%;height:100%;object-fit:contain;display:block;border-radius:10px;box-shadow:0 6px 16px #000b;pointer-events:none}
+.el.round img{border-radius:50%}
+.el.die img{border-radius:8px}
+.el.glow img{box-shadow:0 0 0 4px #ffd15c,0 0 28px 8px #ffb300;animation:pulse 1.2s infinite}
+.el.dim{filter:grayscale(.85) brightness(.55)}
+.el.gone{pointer-events:none}
+.tag{position:absolute;left:50%;top:100%;transform:translate(-50%,6px);white-space:nowrap;padding:3px 10px;border-radius:8px;background:#2a170bee;color:#ffe9b8;font:700 17px Alegreya,serif;border:1px solid var(--gold);opacity:0;transition:opacity .5s;pointer-events:none}
+.tag.on{opacity:1}
+.tag.top{top:auto;bottom:100%;transform:translate(-50%,-6px)}
+.tag.good{background:#1f4a1cee;border-color:#8fd37f}
+.tag.bad{background:#6b130bee;border-color:#ff8a6e}
+@keyframes pulse{50%{filter:brightness(1.25)}}
+.hud{position:absolute;right:16px;top:14px;width:200px;padding:10px 12px;border-radius:12px;background:#f1e3c2;border:2px solid var(--frame);box-shadow:0 6px 18px #000a;font-size:16px}
+.hud .r{display:flex;justify-content:space-between;align-items:center;gap:6px}
+.hud b{font:800 20px Cinzel,serif;color:var(--red);transition:.3s}
+.hud b.bump{animation:bump .8s}
+@keyframes bump{40%{transform:scale(1.6);color:#e06b00}}
+#calc{position:absolute;left:600px;top:548px;transform:translate(-50%,-50%) scale(.9);max-width:760px;padding:10px 18px;border-radius:14px;background:#f6ead0f2;border:3px solid var(--frame);box-shadow:0 8px 26px #000c;font:600 22px/1.3 Alegreya,serif;text-align:center;opacity:0;transition:opacity .45s,transform .45s;pointer-events:none;z-index:60}
+#calc.on{opacity:1;transform:translate(-50%,-50%) scale(1)}
+#calc .ok{color:var(--ok);font-weight:800}#calc .no{color:var(--red2);font-weight:800}
+#calc small{display:block;font-size:16px;color:var(--soft);font-weight:400}
+#hint{position:absolute;left:600px;top:20px;transform:translateX(-50%);padding:6px 16px;border-radius:99px;background:#ffd15c;color:#2a1a0d;font:800 18px Cinzel,serif;box-shadow:0 4px 14px #000a;opacity:0;transition:.4s;pointer-events:none;z-index:70;white-space:nowrap}
+#hint.on{opacity:1;animation:pulse 1.4s infinite}
+.panel{display:flex;flex-direction:column;min-height:0;background:var(--parch);border-left:3px solid var(--frame)}
+@media (orientation:portrait),(max-width:900px){.panel{border-left:0;border-top:3px solid var(--frame)}}
+.txt{flex:1;overflow-y:auto;padding:16px 18px 8px}
+.txt .no{font:700 14px Alegreya,serif;color:var(--soft)}
+.txt h2{font-size:24px;color:var(--red);margin:2px 0 10px}
+.txt p{margin:0 0 10px}
+.txt ul{margin:0 0 10px;padding-left:20px}
+.txt li{margin-bottom:4px}
+.rule{font-size:15px;color:var(--soft);border-top:1px solid #c3a46b;padding-top:6px;margin-top:6px}
+.math{background:#fff6e0;border:2px solid #b08a4a;border-radius:10px;padding:8px 12px;margin:0 0 10px;font-weight:600}
+.math .ok{color:var(--ok)}.math .no{color:var(--red2)}
+.ctl{display:flex;gap:8px;align-items:center;padding:10px 14px calc(var(--safe-b) + 10px);border-top:2px solid #c3a46b;flex:none}
+.ctl button{min-height:48px;padding:0 16px;border-radius:12px;border:2px solid var(--frame);background:linear-gradient(#f1e0b5,#d9bf83);font:800 16px Cinzel,serif;cursor:pointer}
+.ctl button.go{flex:1;background:linear-gradient(#b8291b,#7d170e);color:#fff4dc;box-shadow:0 3px 0 #3a0c06}
+.ctl button:disabled{opacity:.4}
+.ctl button:active{transform:translateY(2px)}
+.dots{display:flex;gap:4px;flex-wrap:wrap;justify-content:center;padding:0 14px 4px}
+.dots i{width:9px;height:9px;border-radius:50%;background:#c3a46b}
+.dots i.on{background:var(--red)}
+#zoom{position:fixed;inset:0;background:#000c;display:none;align-items:center;justify-content:center;flex-direction:column;gap:12px;z-index:100;padding:20px}
+#zoom.on{display:flex}
+#zoom img{max-width:min(92vw,560px);max-height:72vh;border-radius:14px;box-shadow:0 10px 40px #000}
+#zoom p{max-width:560px;margin:0;color:#f6e7c4;text-align:center;font-size:18px}
+:focus-visible{outline:3px solid var(--gold);outline-offset:2px}
+@media (prefers-reduced-motion:reduce){.el,.layer,.tag,#calc{transition:none!important}.glow img,.hexring.on,#hint.on{animation:none!important}}
+</style>
+</head>
+<body>
+<div class="bar"><h1>Combat, step by step</h1><button id="auto" aria-pressed="false">▶ Auto</button><button id="close" aria-label="Close">✕ Close</button></div>
+<div class="phases" id="phases"></div>
+<div class="wrap">
+  <div id="view"><div id="stage">
+    <div class="layer" id="map"><div class="frame">
+      <img src="img/tile-b.webp" alt="" style="left:0;top:0;width:1039px;height:1000px">
+      <img src="img/tile-a.webp" alt="" style="left:867px;top:300px;width:1039px;height:1000px">
+    </div></div>
+    <div class="layer" id="table">
+      <div class="zone" style="left:28px;top:250px;width:134px;height:240px">Source</div>
+      <div class="zone" id="zplay" style="left:330px;top:300px;width:540px;height:200px">Play area</div>
+      <div class="zone" style="left:1012px;top:205px;width:176px;height:270px">Unit</div>
+      <div class="zone" style="left:14px;top:575px;width:120px;height:210px">Discard</div>
+    </div>
+    <div class="hexring" id="r1"></div><div class="hexring" id="r2"></div><div class="hexring red" id="r3"></div><div class="hexring red" id="r4"></div>
+    <div class="path" id="path"></div>
+    <div class="hud" id="hud">
+      <div class="r"><span>Fame</span><b id="fame">0</b></div>
+      <div class="r"><span>Reputation</span><b id="rep">0</b></div>
+      <div class="r"><span>Wounds in hand</span><b id="wnd">0</b></div>
+      <div class="r" style="margin-top:4px"><span>Tovak · level <span id="lvl">1</span></span><img src="img/level-1-2.webp" alt="Armor 2, Hand limit 5" style="height:30px"></div>
+    </div>
+    <div id="els"></div>
+    <div id="calc"></div>
+    <div id="hint"></div>
+  </div></div>
+  <div class="panel">
+    <div class="txt" id="txt" aria-live="polite"></div>
+    <div class="dots" id="dots"></div>
+    <div class="ctl"><button id="prev">◀ Back</button><button id="replay" aria-label="Replay this step">↺</button><button id="next" class="go">Next ▶</button></div>
+  </div>
+</div>
+<div id="zoom" role="dialog" aria-modal="true"><img id="zimg" alt=""><p id="zcap"></p><div class="ctl" style="border:0"><button id="zclose">Close</button></div></div>
+
+<script>
+{
+// ---------- pieces (stage is 1200 x 800) ----------
+const CARD = [150, 210], SMALL = [120, 168];
+const PIECES = {
+  hero:  { img: 'tovak-token.webp', w: 105, h: 105, round: 1, cap: 'Tovak, the Hero (level 1: Armor 2, Hand limit 5).' },
+  prow:  { img: 'prowlers.webp', w: 120, h: 120, round: 1, cap: 'Prowlers (orc marauder): Armor 3, Attack 4, Fame 2. No special abilities.' },
+  wolf:  { img: 'wolf-riders.webp', w: 120, h: 120, round: 1, cap: 'Wolf Riders (orc marauder): Armor 4, Attack 3, Swift, Fame 3. Swift: you need twice its Attack in Block to block it.' },
+  stam:  { img: 'stamina.webp', cap: 'Stamina. Basic: Move 2. Powered (blue): Move 4.' },
+  swft:  { img: 'swiftness.webp', cap: 'Swiftness. Basic: Move 2. Powered (white mana): Ranged Attack 3.' },
+  rage:  { img: 'rage.webp', cap: 'Rage. Basic: Attack or Block 2. Powered (red): Attack 4.' },
+  cold:  { img: 'cold-toughness.webp', cap: 'Cold Toughness (Tovak\'s own card). Basic: Attack 2 or Ice Block 3. Powered (blue): Ice Block 5, +1 per ability or attack colour on the blocked token.' },
+  march: { img: 'march.webp', cap: 'March. Basic: Move 2. Powered (green): Move 4. Any card can also be played sideways for Move 1, Influence 1, Attack 1 or Block 1.' },
+  unit:  { img: 'crossbowmen.webp', cap: 'Utem Crossbowmen, level II Unit, Armor 4. Attack or Block 3, or Ranged Attack 2.' },
+  wound: { img: 'wound.webp', w: 84, h: 118, cap: 'A Wound card. On a Unit it means the Unit is Wounded: it cannot be activated or take more damage until Healed.' },
+  dw:    { img: 'die-white.webp', w: 54, h: 54, die: 1, cap: 'Mana die showing white. You may take one die from the Source per turn.' },
+  dr:    { img: 'die-red.webp', w: 54, h: 54, die: 1, cap: 'Mana die showing red.' },
+  dg:    { img: 'die-green.webp', w: 54, h: 54, die: 1, cap: 'Mana die showing green.' }
+};
+for (const p of Object.values(PIECES)) { p.w = p.w || CARD[0]; p.h = p.h || CARD[1]; }
+
+// map spaces (stage coords): Tovak start/end, the two orc spaces
+const HEX = { start: [645, 365], end: [558, 215], o1: [732, 215], o2: [472, 365] };
+const hand = i => ({ x: 360 + i * 120, y: 690, r: (i - 2) * 4, w: CARD[0], h: CARD[1], o: 1, cls: '', tag: '' });
+const play = i => ({ x: 395 + i * 130, y: 390, r: 0, w: SMALL[0], h: SMALL[1], o: 1 });
+const DISC = { x: 74, y: 680, r: -3, w: 96, h: 134, o: 1, tag: '', cls: '' };
+
+// ---------- the script ----------
+const PH = ['Move & reveal', 'Ranged & Siege', 'Block', 'Assign damage', 'Attack', 'After combat'];
+const START = {
+  pieces: {
+    hero: { x: HEX.start[0], y: HEX.start[1], o: 1 },
+    prow: { x: HEX.o1[0], y: HEX.o1[1], o: 1 },
+    wolf: { x: HEX.o2[0], y: HEX.o2[1], o: 1 },
+    stam: hand(0), swft: hand(1), rage: hand(2), cold: hand(3), march: hand(4),
+    unit: { x: 1100, y: 345, w: 150, h: 210, o: 1 },
+    wound: { x: 1100, y: 400, w: 84, h: 118, r: 90, o: 0 },
+    dw: { x: 95, y: 310, o: 1 }, dr: { x: 95, y: 375, o: 1 }, dg: { x: 95, y: 440, o: 1 }
+  },
+  map: 1, table: 0, rings: {}, path: 0, fame: 0, rep: 0, wnd: 0, lvl: 1, calc: '', hint: ''
+};
+
+const S = [];
+const step = o => S.push(o);
+
+step({ ph: 0, t: 'The situation',
+  body: `<p>Round 1, a <b>Day</b> round. Tovak is level 1: <b>Armor 2</b>, <b>Hand limit 5</b>, Fame 0, Reputation 0.</p>
+  <ul><li><b>Hand:</b> Stamina, Swiftness, Rage, Cold Toughness, March.</li>
+  <li><b>Unit:</b> Utem Crossbowmen (Armor 4), recruited on an earlier turn, Ready and unwounded.</li>
+  <li><b>Source:</b> three mana dice (solo game): white, red, green.</li></ul>
+  <p>Two orc marauders stand on the orc spaces of these two countryside tiles: <b>Prowlers</b> (top right) and <b>Wolf Riders</b> (left). Tovak is in the forest between them. Rampaging enemies block their own space, but you may walk past them.</p>
+  <p>Tap any card or token to see it up close.</p>`,
+  rule: 'Rulebook p.3 (Level token: Armor 2, Hand limit 5), p.7 (rampaging enemies).' });
+
+step({ ph: 0, t: 'Move: play Stamina', act: 'stam', hint: 'Tap Stamina',
+  set: { stam: { cls: 'glow' } }, rings: { r1: HEX.end },
+  body: `<p>Tovak wants to reach the plains space marked in gold. Plains cost <b>Move 2</b> by Day.</p>
+  <p>He plays <b>Stamina</b> for its basic effect, <b>Move 2</b>. No mana is needed for a basic effect.</p>
+  <p>Note what the move does: the forest he leaves and the plains he enters are <b>both</b> next to the Prowlers <b>and</b> next to the Wolf Riders.</p>`,
+  rule: 'Rulebook p.7, Movement 2: play Move effects, any card sideways gives Move 1.' });
+
+step({ ph: 0, t: 'Both orcs are provoked',
+  set: { stam: { x: 175, y: 640, r: 0, w: SMALL[0], h: SMALL[1], cls: '', tag: 'Move 2' }, hero: { x: HEX.end[0], y: HEX.end[1] } },
+  rings: { r3: HEX.o1, r4: HEX.o2 }, path: [HEX.start, HEX.end],
+  calc: 'Move 2 − plains cost 2 = 0 left<small>Moving from one space next to a token to another space next to the same token provokes it.</small>',
+  body: `<p>Tovak moved from a space adjacent to each orc to another space adjacent to the same orc, so <b>both are provoked</b> and attack him.</p>
+  <ul><li>His movement <b>ends immediately</b>.</li><li>Provoked enemies are a <b>mandatory action</b>: he must fight them now, and both in the <b>same combat</b> (only one combat per turn).</li></ul>`,
+  rule: 'Rulebook p.7 (1c: provoking ends your movement), p.6 (6b: you must fight them), p.8 (Combat 2a: one move can provoke two rampaging enemies; fight both).' });
+
+const CB = { prow: { x: 430, y: 140, w: 190, h: 190 }, wolf: { x: 770, y: 140, w: 190, h: 190 } };
+step({ ph: 0, t: 'Combat begins: read the tokens', map: 0, table: 1,
+  set: { stam: { ...play(0), tag: '' }, hero: { x: 95, y: 130, w: 140, h: 140 },
+    prow: { ...CB.prow, tag: 'Armor 3 · Attack 4 · Fame 2' }, wolf: { ...CB.wolf, tag: 'Armor 4 · Attack 3 Swift · Fame 3' } },
+  body: `<p>Both tokens are revealed. Each enemy token shows:</p>
+  <ul><li><b>Armor</b> (shield, top): the Attack needed to defeat it.</li><li><b>Attack</b> (fist, left): the damage it deals. Fist colour is its element; these are physical.</li>
+  <li><b>Fame</b> (red banner, bottom): what you score for defeating it.</li><li>Ability icons. The Wolf Riders have <b>Swift</b> (winged arrow).</li></ul>
+  <p>The combat now runs in four phases, in order: <b>Ranged &amp; Siege → Block → Assign damage → Attack</b>. Stamina stays in the play area: played cards are only discarded at the end of the turn.</p>`,
+  rule: 'Rulebook p.8 (Combat 3: the four phases).' });
+
+step({ ph: 1, t: 'Ranged & Siege phase: the plan', act: 'swft', hint: 'Tap Swiftness',
+  set: { swft: { cls: 'glow' }, dw: { cls: 'glow' } },
+  body: `<p>Only <b>Ranged</b> and <b>Siege</b> attacks count in this phase, and cards <b>cannot</b> be played sideways here. Neither orc is fortified, so Ranged Attacks are allowed.</p>
+  <p>Tovak's options:</p><ul><li><b>Swiftness</b>, powered with white mana: <b>Ranged Attack 3</b>.</li><li><b>Crossbowmen</b>: Ranged Attack 2.</li></ul>
+  <p>Swiftness alone (3) exactly matches the Prowlers' Armor 3, and the Prowlers are the harder hitter (Attack 4). He takes the <b>white die</b> from the Source to power it. One die per turn, and only when you use it.</p>`,
+  rule: 'Rulebook p.9 (Ranged and Siege Attack phase 3, 3b), p.5 (Source 3, 3b).' });
+
+step({ ph: 1, t: 'Swiftness, powered: Ranged Attack 3',
+  set: { swft: { ...play(1), cls: '', tag: 'Ranged 3' }, dw: { x: 525, y: 292, cls: '' }, prow: { cls: 'glow' } },
+  calc: 'Ranged Attack <b>3</b> vs Prowlers\' Armor <b>3</b> → 3 ≥ 3 <span class="ok">✓ defeated</span><small>No resistances on the target, so nothing is halved.</small>',
+  math: 'Ranged 3 (Swiftness, powered by the white die) ≥ Armor 3 → <span class="ok">success</span>',
+  body: `<p>The white die pays for the powered effect. Swiftness goes into the play area as <b>Ranged Attack 3</b>, targeting the Prowlers.</p>
+  <p>The total Attack must <b>equal or exceed</b> the total Armor of the targets. The Prowlers have no resistances, so the full 3 counts.</p>`,
+  rule: 'Rulebook p.9 (Ranged and Siege 4 and 5).' });
+
+step({ ph: 1, t: 'Prowlers defeated: Fame +2',
+  set: { prow: { o: 0, cls: 'gone', y: 40, tag: '' }, fame: 2 }, fame: 2,
+  body: `<p>The Prowlers are defeated and <b>discarded at once</b>, so they will not attack in the Block phase. Tovak scores their <b>2 Fame</b> right away (Fame 0 → 2).</p>
+  <p>The Crossbowmen were not used. Their Ranged 2 could not beat the Wolf Riders' Armor 4 alone, so they stay Ready.</p>`,
+  rule: 'Rulebook p.9 (Ranged and Siege 5a, 5b).' });
+
+step({ ph: 2, t: 'Block phase: the Wolf Riders attack',
+  set: { wolf: { cls: 'glow' } },
+  calc: 'Attack 3 × 2 (Swift) = <b>6 Block needed</b><small>Any Block type works against a physical attack. Less than 6 does nothing at all.</small>',
+  math: 'Wolf Riders Attack 3, Swift → Block needed = 3 × 2 = <b>6</b>',
+  body: `<p>The Wolf Riders attack. To block them Tovak must reach the full Block value in one go. <b>Swift doubles the Block needed</b>: 6.</p>
+  <p>A Block below 6 has <b>no effect</b>. It does not reduce the damage.</p>
+  <p>What could reach 6?</p><ul><li>Cold Toughness Ice Block 3 + Crossbowmen Block 3 = 6. Then only Rage 2 + March sideways 1 = 3 is left to attack, below Armor 4.</li>
+  <li>Cold Toughness 3 + Rage 2 + March sideways 1 = 6. Then only the Crossbowmen's Attack 3 is left, below Armor 4.</li></ul>
+  <p>Either block leaves the Wolf Riders alive at the end. So Tovak <b>does not block</b> and keeps his cards to defeat them.</p>`,
+  rule: 'Rulebook p.9 (Block phase 4b, 5a, 6a Swift, 8: block fully or not at all).' });
+
+step({ ph: 3, t: 'Assign damage: who takes the hit?', act: 'unit', hint: 'Tap the Crossbowmen',
+  set: { wolf: { cls: '' }, unit: { cls: 'glow' } },
+  calc: 'Hero: 3 dmg − Armor 2 → Wound, 1 left → Wound = <span class="no">2 Wounds</span> &nbsp;|&nbsp; Unit: Armor 4 ≥ 3 → <span class="ok">1 Wound on the Unit</span>',
+  math: 'Damage = Attack 3 (not Brutal, so not doubled)<br>To Tovak (Armor 2): 3 → Wound, 1 left → Wound → 2 Wounds in hand<br>To Crossbowmen (Armor 4): 1 Wound card on the Unit, 3 − 4 → all absorbed',
+  body: `<p>The unblocked Wolf Riders deal damage equal to their Attack: <b>3</b>. All of it must be assigned.</p>
+  <ul><li><b>To Tovak:</b> each Wound absorbs 2 (his Armor). 3 damage = 2 Wound cards into his hand.</li>
+  <li><b>To the Crossbowmen:</b> an unwounded Unit (even Spent) can take it. The Unit gets 1 Wound and absorbs damage up to its Armor 4, so all 3 is absorbed.</li></ul>
+  <p>Wounds in hand would clog next turn, so Tovak assigns it to the <b>Crossbowmen</b>.</p>`,
+  rule: 'Rulebook p.9 (Assign damage 2, 3, 4a, 5a, 5c: Tovak would be knocked out only by 5 Wounds in one combat).' });
+
+step({ ph: 3, t: 'The Crossbowmen are Wounded',
+  set: { unit: { cls: 'dim' }, wound: { o: 1 } },
+  calc: '3 damage − Armor 4 → <span class="ok">0 left for Tovak</span>',
+  body: `<p>A Wound card goes across the Crossbowmen. The damage is fully absorbed, so Tovak takes <b>no Wounds</b>.</p>
+  <p>A Wounded Unit <b>cannot be activated</b> or take more damage. It stays Wounded until Healed (it costs Healing equal to its level, 2), even after the Round ends.</p>`,
+  rule: 'Rulebook p.9 (4a), p.11 (Wounded Units 2a, 2b, Healing).' });
+
+step({ ph: 4, t: 'Attack phase: Rage + Cold Toughness', act: 'rage', hint: 'Tap Rage',
+  set: { rage: { cls: 'glow' }, cold: { cls: 'glow' }, wolf: { cls: 'glow' } },
+  body: `<p>Now any Attack counts, regular, Ranged or Siege, and any card may be played sideways as <b>Attack 1</b>.</p>
+  <p>The Wolf Riders have <b>Armor 4</b> and no resistances. Tovak plays two basic effects, with no mana needed:</p>
+  <ul><li><b>Rage</b>: Attack 2.</li><li><b>Cold Toughness</b>: Attack 2.</li></ul>
+  <p>March stays in his hand.</p>`,
+  rule: 'Rulebook p.10 (Attack phase 1a, 1b).' });
+
+step({ ph: 4, t: 'Wolf Riders defeated: Fame +3',
+  set: { rage: { ...play(2), cls: '', tag: 'Attack 2' }, cold: { ...play(3), cls: '', tag: 'Attack 2' }, wolf: { cls: '' } },
+  calc: 'Attack 2 + 2 = <b>4</b> vs Armor <b>4</b> → <span class="ok">✓ defeated</span>',
+  math: 'Rage 2 + Cold Toughness 2 = 4 ≥ Armor 4 → <span class="ok">success</span>, Fame 2 + 3 = 5',
+  body: `<p>4 equals the Armor 4, so the Wolf Riders are defeated and Tovak scores <b>3 Fame</b> (2 → 5).</p>
+  <p>Note: Swift only matters for blocking. It has no effect on attacking the enemy.</p>`,
+  rule: 'Rulebook p.10 (Attack phase 2), p.9 (5, 5b).' });
+
+step({ ph: 5, t: 'Combat over: Reputation +2',
+  set: { wolf: { o: 0, cls: 'gone', y: 40, tag: '' }, fame: 5 },
+  map: 1, table: 0, heroMap: 1,
+  calc: 'Fame 0 + 2 + 3 = <b>5</b> &nbsp;·&nbsp; Reputation +1 per orc marauder = <b>+2</b>',
+  body: `<p>Both enemies are defeated. Because they were <b>rampaging</b> orc marauders:</p>
+  <ul><li>Their tokens leave the map. Those spaces are now empty; the orc icon means nothing any more.</li>
+  <li>No Shield token is placed, but Tovak gains <b>Reputation +1 for each</b> orc marauder: +2.</li></ul>
+  <p>Fame went from 0 to 5, crossing the line at 3. He does <b>not</b> level up yet: level ups happen at the end of the turn.</p>`,
+  rule: 'Rulebook p.10 (Combat outcomes 2a), p.9 (5b: level up at end of turn).' });
+
+step({ ph: 5, t: 'End of the turn',
+  set: { stam: { ...DISC }, swft: { ...DISC }, rage: { ...DISC }, cold: { ...DISC }, dw: { x: 95, y: 310 }, march: { x: 600, y: 690, r: 0 } },
+  lvl: 2,
+  body: `<p>In order:</p><ul>
+  <li>The <b>white die is rerolled</b> and returned to the Source.</li>
+  <li>All cards played this turn (Stamina, Swiftness, Rage, Cold Toughness) go to the <b>discard pile</b>. The Wound stays on the Crossbowmen.</li>
+  <li><b>Level up to 2</b> (an even level): reveal two of Tovak's Skill tokens, keep one, and take an <b>Advanced Action</b> from the offer onto the <b>top of the Deed deck</b>. Armor and Hand limit stay 2 and 5 until level 3.</li>
+  <li><b>Draw</b> up to the Hand limit: March is still in hand, so he draws 4, starting with the new Advanced Action.</li></ul>
+  <p><b>Result:</b> two orcs defeated, Fame 5, Reputation +2, level 2, no Wounds in hand. Cost: four cards played, one die, and a Wounded Unit to heal later.</p>`,
+  rule: 'Rulebook p.6 (8a: dice first), p.11 (End of the Turn 3b, 6b, 7b).' });
+
+// ---------- build cumulative states ----------
+const STATES = [];
+{
+  let cur = JSON.parse(JSON.stringify(START));
+  for (const s of S) {
+    cur = JSON.parse(JSON.stringify(cur));
+    for (const k in cur.pieces) if (cur.pieces[k].cls === 'glow') cur.pieces[k].cls = '';
+    for (const [id, v] of Object.entries(s.set || {})) if (cur.pieces[id]) Object.assign(cur.pieces[id], v);
+    if (s.set && s.set.fame != null) cur.fame = s.set.fame;
+    for (const k of ['map', 'table', 'lvl']) if (s[k] != null) cur[k] = s[k];
+    if (s.heroMap) Object.assign(cur.pieces.hero, { x: HEX.end[0], y: HEX.end[1], w: 105, h: 105 });
+    if (s.ph === 5 && s.t.startsWith('Combat over')) cur.rep = 2;
+    cur.wnd = 0;
+    cur.rings = s.rings || {}; cur.path = s.path || 0; cur.calc = s.calc || ''; cur.hint = s.hint || '';
+    STATES.push(cur);
+  }
+}
+
+// ---------- render ----------
+const $ = id => document.getElementById(id);
+const els = {};
+$('els').innerHTML = Object.entries(PIECES).map(([id, p]) =>
+  `<div class="el${p.round ? ' round' : ''}${p.die ? ' die' : ''}" id="p-${id}" role="button" tabindex="0" aria-label="${p.cap.replace(/"/g, '&quot;')}"><img src="img/${p.img}" alt=""><span class="tag"></span></div>`).join('');
+for (const id in PIECES) els[id] = $('p-' + id);
+const Z = { hero: 30, prow: 20, wolf: 20, unit: 25, wound: 26, dw: 40, dr: 40, dg: 40 };
+
+$('phases').innerHTML = PH.map((p, i) => `<span data-i="${i}">${p}</span>`).join('');
+$('dots').innerHTML = S.map(() => '<i></i>').join('');
+
+let idx = 0, prevFame = 0, prevRep = 0;
+function draw() {
+  const st = STATES[idx], s = S[idx];
+  for (const [id, p] of Object.entries(PIECES)) {
+    const v = Object.assign({ x: 0, y: 0, r: 0, o: 1, cls: '', tag: '' }, p, st.pieces[id]);
+    const e = els[id];
+    e.style.width = v.w + 'px'; e.style.height = v.h + 'px';
+    e.style.transform = `translate(${v.x - v.w / 2}px,${v.y - v.h / 2}px) rotate(${v.r}deg)`;
+    e.style.opacity = v.o;
+    e.style.zIndex = v.cls === 'glow' ? 50 : (Z[id] || (v.y > 600 ? 10 : 15));
+    e.className = 'el' + (p.round ? ' round' : '') + (p.die ? ' die' : '') + (v.cls ? ' ' + v.cls : '');
+    const t = e.querySelector('.tag');
+    t.textContent = v.tag || '';
+    t.className = 'tag' + (v.tag ? ' on' : '') + ((id === 'prow' || id === 'wolf') && st.table ? '' : '');
+  }
+  $('map').style.opacity = st.map; $('map').style.transform = st.map ? 'scale(1)' : 'scale(1.25)';
+  $('table').style.opacity = st.table;
+  for (const r of ['r1', 'r2', 'r3', 'r4']) {
+    const at = st.rings[r]; const e = $(r);
+    if (at) { e.style.left = at[0] + 'px'; e.style.top = at[1] + 'px'; }
+    e.classList.toggle('on', !!at);
+  }
+  const pa = $('path');
+  if (st.path) {
+    const [[x1, y1], [x2, y2]] = st.path;
+    pa.style.left = x1 + 'px'; pa.style.top = y1 + 'px'; pa.style.width = Math.hypot(x2 - x1, y2 - y1) + 'px';
+    pa.style.transform = `rotate(${Math.atan2(y2 - y1, x2 - x1)}rad)`; pa.classList.add('on');
+  } else pa.classList.remove('on');
+  setNum('fame', st.fame, prevFame); setNum('rep', st.rep ? '+' + st.rep : 0, prevRep);
+  $('wnd').textContent = st.wnd; $('lvl').textContent = st.lvl;
+  prevFame = st.fame; prevRep = st.rep ? '+' + st.rep : 0;
+  const c = $('calc'); c.classList.remove('on');
+  if (st.calc) { c.innerHTML = st.calc; setTimeout(() => { if (S[idx] === s) c.classList.add('on'); }, 650); }
+  $('hint').textContent = st.hint; $('hint').classList.toggle('on', !!st.hint);
+  document.querySelectorAll('#phases span').forEach((e, i) => { e.className = i === s.ph ? 'on' : i < s.ph ? 'done' : ''; if (i === s.ph) e.scrollIntoView({ block: 'nearest', inline: 'center' }); });
+  document.querySelectorAll('#dots i').forEach((e, i) => e.className = i === idx ? 'on' : '');
+  $('txt').innerHTML = `<div class="no">Step ${idx + 1} of ${S.length} · ${PH[s.ph]}</div><h2>${s.t}</h2>` +
+    (s.math ? `<div class="math">${s.math}</div>` : '') + s.body + `<div class="rule">${s.rule}</div>`;
+  $('txt').scrollTop = 0;
+  $('prev').disabled = idx === 0;
+  $('next').textContent = idx === S.length - 1 ? 'Start over ↺' : (s.act ? 'Play it ▶' : 'Next ▶');
+  try { sessionStorage.setItem('mkCombatStep', idx); } catch (e) {}
+}
+function setNum(id, v, was) { const e = $(id); e.textContent = v; if (String(v) !== String(was)) { e.classList.remove('bump'); void e.offsetWidth; e.classList.add('bump'); } }
+
+function go(n) { idx = Math.max(0, Math.min(S.length - 1, n)); draw(); }
+function next() { if (idx === S.length - 1) { stopAuto(); go(0); } else go(idx + 1); }
+function prev() { go(idx - 1); }
+function replay() { const i = idx; if (i === 0) return draw(); idx = i - 1; draw(); setTimeout(() => go(i), 450); }
+
+// fit the stage
+function fit() {
+  const v = $('view'), k = Math.min(v.clientWidth / 1200, v.clientHeight / 800);
+  const st = $('stage');
+  st.style.transform = `translate(${(v.clientWidth - 1200 * k) / 2}px,${(v.clientHeight - 800 * k) / 2}px) scale(${k})`;
+}
+const ro = new ResizeObserver(fit); ro.observe($('view'));
+
+// interactions
+$('next').addEventListener('click', () => { stopAuto(); next(); });
+$('prev').addEventListener('click', () => { stopAuto(); prev(); });
+$('replay').addEventListener('click', replay);
+for (const [id, e] of Object.entries(els)) {
+  const act = () => {
+    const s = S[idx];
+    if (s.act && STATES[idx].pieces[id] && STATES[idx].pieces[id].cls === 'glow') { stopAuto(); next(); return; }
+    openZoom(id);
+  };
+  e.addEventListener('click', act);
+  e.addEventListener('keydown', ev => { if (ev.key === 'Enter' || ev.key === ' ') { ev.preventDefault(); act(); } });
+}
+function openZoom(id) { const p = PIECES[id]; $('zimg').src = 'img/' + p.img; $('zcap').textContent = p.cap; $('zoom').classList.add('on'); $('zclose').focus(); }
+function closeZoom() { $('zoom').classList.remove('on'); }
+$('zclose').addEventListener('click', closeZoom);
+$('zoom').addEventListener('click', e => { if (e.target.id === 'zoom') closeZoom(); });
+addEventListener('keydown', e => {
+  if ($('zoom').classList.contains('on')) { if (e.key === 'Escape') closeZoom(); return; }
+  if (e.key === 'ArrowRight') { stopAuto(); next(); } else if (e.key === 'ArrowLeft') { stopAuto(); prev(); }
+});
+let sx = null;
+$('view').addEventListener('touchstart', e => { sx = e.touches[0].clientX; }, { passive: true });
+$('view').addEventListener('touchend', e => {
+  if (sx == null) return; const dx = e.changedTouches[0].clientX - sx; sx = null;
+  if (Math.abs(dx) > 60) { stopAuto(); dx < 0 ? next() : prev(); }
+});
+
+// auto play
+let timer = null;
+function stopAuto() { if (timer) { clearInterval(timer); timer = null; } $('auto').textContent = '▶ Auto'; $('auto').setAttribute('aria-pressed', 'false'); }
+$('auto').addEventListener('click', () => {
+  if (timer) return stopAuto();
+  $('auto').textContent = '❚❚ Pause'; $('auto').setAttribute('aria-pressed', 'true');
+  if (idx === S.length - 1) go(0);
+  timer = setInterval(() => { if (idx === S.length - 1) stopAuto(); else go(idx + 1); }, 7000);
+});
+
+// embedded in the companion app: show Close, tell the parent
+const embedded = window.parent !== window || /[?&]embed/.test(location.search);
+if (embedded) {
+  $('close').style.display = 'inline-block';
+  $('close').addEventListener('click', () => {
+    try { window.parent.postMessage({ type: 'mk-combat-close' }, '*'); } catch (e) {}
+    if (window.parent === window && history.length > 1) history.back();
+  });
+}
+
+let saved = 0; try { saved = +sessionStorage.getItem('mkCombatStep') || 0; } catch (e) {}
+const boot = d => { go(d && d.step != null ? d.step : saved); };
+window.claude?.hot?.snapshot?.(() => ({ step: idx }));
+window.claude?.hot?.ready ? window.claude.hot.ready(boot) : boot(window.claude?.hot?.data ?? {});
+fit();
+}
+</script>
+</body>
+</html>
