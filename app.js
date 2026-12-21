@@ -193,20 +193,20 @@ function vTurn(g) {
   if (g.endAnnounced) pending.push('End of the Round announced by ' + esc(g.endAnnounced.by) + ': final turns for ' + (g.endAnnounced.left.map(id => esc(pById(g, id).name)).join(', ') || 'nobody') + '.');
   if (g.scenarioEnd) pending.push('Scenario end reached: last turns for ' + (g.scenarioEnd.left.map(id => esc(pById(g, id).name)).join(', ') || 'nobody') + '.');
   if (pending.length) h += '<div class="warn">' + pending.join('<br>') + '</div>';
-  h += '<div class="crumbs">Turn ' + g.turnNo + ' · <b>' + esc(p.name) + '</b>' + (t.stage !== 'start' ? ' · ' + ({ move: 'Movement', action: 'Action', interact: 'Interaction', combat: 'Combat', rest: 'Rest', end: 'End of turn', ended: 'Done' }[t.stage] || '') : '') + '</div>';
+  h += '<div class="crumbs">Turn ' + g.turnNo + ' · <b>' + esc(p.name) + '</b>' + (t.stage !== 'start' ? ' · ' + ({ move: 'Movement', action: 'Action', interact: 'Interaction', combat: 'Combat', rest: 'Rest', endround: 'End the Round', end: 'End of turn', ended: 'Done' }[t.stage] || '') : '') + '</div>';
 
   if (p.kind === 'dummy') {
-    return h + stepCard(dummyTurn(), g) + '<div class="nav"><button class="big alt" data-act="announce">Dummy announces End of Round</button><span class="sp"></span><button class="big" data-act="nextturn">Next turn</button></div>';
+    return h + stepCard(dummyTurn(), g) + '<div class="nav">' + backBtn(g) + (g.endAnnounced || g.scenarioEnd ? '' : '<button class="big alt" data-act="announce">Dummy announces End of Round</button>') + '<span class="sp"></span><button class="big" data-act="nextturn">Next turn</button></div>';
   }
   if (p.kind === 'volkare') {
-    return h + stepCard(volkareTurn(g), g) + '<div class="nav"><button class="big alt" data-act="scenend">Scenario ended</button><span class="sp"></span><button class="big" data-act="nextturn">Next turn</button></div>';
+    return h + stepCard(volkareTurn(g), g) + '<div class="nav">' + backBtn(g) + '<button class="big alt" data-act="scenend">Scenario ended</button><span class="sp"></span><button class="big" data-act="nextturn">Next turn</button></div>';
   }
   if (t.stage === 'start') {
     const finalTurn = g.endAnnounced || g.scenarioEnd;
     h += stepCard(startTurnChecks(), g) + '<div class="choices">' +
       '<button class="choice" data-stage="move"><img src="assets/icons/move.png" alt=""><b>Regular turn</b><span>Move (and explore), then one action: interact or fight.</span></button>' +
       '<button class="choice" data-stage="rest"><img src="assets/icons/heal.png" alt=""><b>Rest</b><span>No move, no action. Discard a card and Wounds.</span></button>' +
-      (finalTurn ? '' : '<button class="choice dark" data-act="announce"><img src="assets/icons/skill-round.png" alt=""><b>End the Round</b><span>Only if your Deed deck is empty. Forfeit this turn; everyone else gets one more.</span></button>') +
+      (finalTurn ? '' : '<button class="choice dark" data-stage="endround"><img src="assets/icons/skill-round.png" alt=""><b>End the Round</b><span>Only if your Deed deck is empty. Forfeit this turn; everyone else gets one more.</span></button>') +
       '<button class="choice" data-act="skipturn"><img src="assets/icons/command.png" alt=""><b>Skip turn</b><span>Round Order token was face down: flip it back.</span></button></div>';
     return h;
   }
@@ -238,6 +238,10 @@ function vTurn(g) {
       (i < steps.length - 1 ? '<button class="big" data-cstep="' + (i + 1) + '">Next phase</button>' : '<button class="big" data-stage="end">End of turn</button>') + '</div>';
     return h;
   }
+  if (t.stage === 'endround') {
+    h += stepCard(endRoundAnnounce(), g) + '<div class="nav"><button class="big alt" data-stage="start">Back</button><span class="sp"></span><button class="big" data-act="announce">Announce End of the Round</button></div>';
+    return h;
+  }
   if (t.stage === 'rest') {
     h += stepCard(restSteps()[0], g) + '<div class="nav"><button class="big alt" data-stage="start">Back</button><span class="sp"></span><button class="big" data-stage="end">End of turn</button></div>';
     return h;
@@ -251,7 +255,7 @@ function vTurn(g) {
 
 function vRoundEnd(g) {
   const s = scen(g), last = g.round >= s.rounds(realN(g)) || g.gameEnding || !!g.scenarioEnd;
-  return roundHeader(g) + stepCard(endRoundStep(g), g) + '<div class="nav">' + (last ? '' : '<button class="big alt" data-act="endgame">End the game here</button>') + '<span class="sp"></span>' +
+  return roundHeader(g) + stepCard(endRoundStep(g), g) + '<div class="nav">' + backBtn(g) + (last ? '' : '<button class="big alt" data-act="endgame">End the game here</button>') + '<span class="sp"></span>' +
     (last ? '<button class="big" data-act="finish">Score and log the game</button>' : '<button class="big" data-act="nextround">Start Round ' + (g.round + 1) + '</button>') + '</div>';
 }
 function vOver(g) {
@@ -260,6 +264,11 @@ function vOver(g) {
 }
 
 /* ---------- turn engine ---------- */
+function snap(g) {
+  const u = g.undo || []; delete g.undo; const j = JSON.stringify(g); g.undo = u; u.push(j); if (u.length > 40) u.shift();
+}
+function canBack(g) { return !!(g.undo && g.undo.length); }
+const backBtn = g => canBack(g) ? '<button class="big alt" data-act="undo">Back</button>' : '';
 function newTurn(g) { g.turn = { stage: 'start', step: 0 }; }
 function startRound(g) {
   g.order = g.order && g.order.length ? g.order : participants(g).map(p => p.id);
@@ -541,12 +550,13 @@ document.addEventListener('click', e => {
     beginround1() { g.phase = 'tactics'; g.round = 1; logEv(g, 'Setup done'); render(); window.scrollTo(0, 0); },
     totactics() { g.phase = 'tactics'; render(); window.scrollTo(0, 0); },
     toorder() { g.phase = 'order'; render(); window.scrollTo(0, 0); },
-    startturns() { g.phase = 'turns'; startRound(g); logEv(g, 'Round ' + g.round + ' turns begin'); render(); window.scrollTo(0, 0); },
-    nextturn() { logEv(g, curP(g).name + ' finished turn'); advanceTurn(g); render(); window.scrollTo(0, 0); },
-    skipturn() { logEv(g, curP(g).name + ' skipped a turn'); advanceTurn(g); render(); window.scrollTo(0, 0); },
-    announce() { announce(g); render(); window.scrollTo(0, 0); },
+    startturns() { snap(g); g.phase = 'turns'; startRound(g); logEv(g, 'Round ' + g.round + ' turns begin'); render(); window.scrollTo(0, 0); },
+    nextturn() { snap(g); logEv(g, curP(g).name + ' finished turn'); advanceTurn(g); render(); window.scrollTo(0, 0); },
+    skipturn() { snap(g); logEv(g, curP(g).name + ' skipped a turn'); advanceTurn(g); render(); window.scrollTo(0, 0); },
+    announce() { snap(g); announce(g); render(); window.scrollTo(0, 0); },
     scenend() { overlay = { type: 'confirm', title: 'Scenario end reached?', text: md(scen(g).end), yes: 'confirmscenend', yesLabel: 'Yes, final turns' }; renderOverlay(); },
-    confirmscenend() { overlay = null; scenarioEnd(g); render(); window.scrollTo(0, 0); },
+    confirmscenend() { overlay = null; snap(g); scenarioEnd(g); render(); window.scrollTo(0, 0); },
+    undo() { if (!canBack(g)) return; const u = g.undo, prev = JSON.parse(u.pop()); prev.undo = u; S.game = prev; render(); window.scrollTo(0, 0); },
     nextround() {
       const s = scen(g);
       if (g.round >= s.rounds(realN(g))) { g.phase = 'over'; render(); return; }

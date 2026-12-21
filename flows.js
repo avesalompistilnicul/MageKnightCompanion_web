@@ -350,6 +350,20 @@ function volkareTurn(g) {
     refs: [['exp', q ? 16 : 13, 'Volkare\'s figure moves across the map']] };
 }
 
+function endRoundAnnounce() {
+  return { title: 'End the Round', icon: 'skill-round',
+    body: 'Instead of playing your turn you can announce the End of the Round. Check these before you do:',
+    list: ['You may announce it only if your <b>Deed deck is empty</b> at the start of your turn, and nobody has announced it yet.',
+      'If your Deed deck <b>and</b> your hand are both empty, you <b>must</b> announce it.',
+      'If you still have cards in hand, it is your choice: play your turn with them, or announce.',
+      'Announcing forfeits your turn: it ends at once. You get nothing from the space you stand on (no crystal from a mine, no Magical Glade).',
+      'You cannot announce on a turn where you had to flip your Round Order token back up.',
+      'Each other player then takes <b>one last turn</b>, and the Round ends.',
+      'Once it is announced, nobody can attack another Hero or start a cooperative city assault.',
+      'If the scenario end is also triggered, final turns follow whichever came first.',
+      'If someone already announced it and your deck and hand are both empty, you just forfeit your turn.'],
+    refs: [['core', 6, 'If your Deed deck is empty at the start of your turn'], ['core', 4, 'announce the End of the Round']] };
+}
 function endRoundStep(g) {
   const s = scen(g), last = g.round >= s.rounds(realN(g)) || !!g.scenarioEnd;
   return { title: 'End of Round ' + g.round, art: isNight(g) ? 'night' : 'wizard',
