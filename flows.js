@@ -198,7 +198,7 @@ function startTurnChecks() {
 function moveSteps(g) {
   return [{ title: 'Movement', icon: 'move',
     body: 'Play Move effects ({{move}} cards, Skills, Units, or any card [[sideways|sideways]] for Move 1) and spend the points space by space. Costs per terrain: [[terrain|Movement costs]].',
-    list: ['__TERRAIN__',
+    list: [
       '[[explore|Explore]]: 2 Move points to reveal a new tile next to you. You may alternate moving and exploring, and play more cards after a reveal.',
       'You cannot enter a [[rampaging|rampaging]] enemy’s space. Moving from one space next to it to another space next to it <b>provokes</b> it: movement ends and you must fight.',
       'Entering an unconquered Keep, Mage Tower or City is an [[assault]]: movement ends, -1 Reputation, combat.',
