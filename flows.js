@@ -102,7 +102,7 @@ function setupSteps(g) {
     refs: [['core', 3, 'Tile deck. The Scenario description says how many tiles']] });
 
   steps.push({ title: 'Lay out the map', icon: 'keep',
-    body: 'Map shape: <b>' + m.shape + '</b>. Put the starting tile <b>' + m.start + ' side</b> up and reveal ' + (m.start === 'A' ? '<b>two</b>' : '<b>three</b>') + ' tiles from the Tile deck in the positions shown in the rulebook, oriented like the starting tile.',
+    body: 'Map shape: <b>' + shapeLink(m.shape) + '</b>. Put the starting tile <b>' + m.start + ' side</b> up and reveal ' + (m.start === 'A' ? '<b>two</b>' : '<b>three</b>') + ' tiles from the Tile deck in the positions shown in the rulebook, oriented like the starting tile.',
     list: ['For every revealed site check its Site Description card ("When revealed"):',
       '> [[orcs|Orc Marauders]] and [[draconum|Draconum]]: draw an enemy of that colour face up.',
       '> [[keep|Keep]] gray / [[magetower|Mage Tower]] violet: draw face down (revealed by Day when a Hero is adjacent).',
@@ -181,6 +181,10 @@ function tacticsStep(g) {
     refs: [['core', 4, 'Each player chooses one Tactic card displayed']] };
 }
 
+function shapeLink(sh) {
+  return sh.replace(/Wedge, no limitations|Open, limited to [34] columns|Fully Open|Wedge/g, m =>
+    '[[' + (m === 'Wedge' ? 'map-wedge' : m === 'Fully Open' ? 'map-open' : /limited/.test(m) ? 'map-open-limited' : 'map-wedge-free') + '|' + m + ']]');
+}
 /* ---------------- Turn ---------------- */
 function startTurnChecks() {
   return { title: 'Start of your turn',
