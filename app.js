@@ -52,12 +52,24 @@ function terrainTable(g) {
 function refBtns(refs) {
   return (refs || []).filter(Boolean).map(r => '<button class="ref" data-ref="' + esc(JSON.stringify(r)) + '">' + DOCS[r[0]].short + ' p.' + r[1] + '</button>').join('');
 }
+/* Bullets only for sub-items: a list introduced by a heading or by a sentence ending in ':'.
+   Otherwise the items are steps at the same level as the body and show as plain lines.
+   An item starting with '> ' is a sub-item of the item before it. */
+function stepList(st, g) {
+  const lead = (st.body || '').replace(/<[^>]*>/g, '').trim();
+  const bullets = st.sub != null ? st.sub : !!st.listTitle || /:$/.test(lead);
+  const groups = [];
+  st.list.forEach(x => { const sub = /^> /.test(x); if (sub && groups.length) groups[groups.length - 1].subs.push(x.slice(2)); else groups.push({ x: sub ? x.slice(2) : x, subs: [] }); });
+  const subs = gr => gr.subs.length ? '<ul>' + gr.subs.map(y => '<li>' + md(y, g) + '</li>').join('') + '</ul>' : '';
+  return bullets ? '<ul>' + groups.map(gr => '<li>' + md(gr.x, g) + subs(gr) + '</li>').join('') + '</ul>'
+    : '<div class="lines">' + groups.map(gr => '<p>' + md(gr.x, g) + '</p>' + subs(gr)).join('') + '</div>';
+}
 function stepCard(st, g) {
   const art = st.art ? '<div class="art' + (st.art === 'logo' ? ' logo' : '') + '" style="--img:url(assets/art/' + st.art + '.jpg)"><img src="assets/art/' + st.art + '.jpg" alt=""></div>' : '';
   const icon = st.icon ? '<img alt="" src="assets/icons/' + st.icon + '.png">' : '';
   return '<article class="card">' + art + '<div class="body"><div class="head">' + icon + '<div><h2>' + md(st.title, g, true) + '</h2>' + (st.sub ? '<div class="sub">' + st.sub + '</div>' : '') + '</div></div>' +
     (st.body ? '<div>' + md(st.body, g) + '</div>' : '') +
-    (st.list ? (st.listTitle ? '<div class="lt">' + st.listTitle + '</div>' : '') + '<ul>' + st.list.map(x => '<li>' + md(x, g) + '</li>').join('') + '</ul>' : '') +
+    (st.list ? (st.listTitle ? '<div class="lt">' + st.listTitle + '</div>' : '') + stepList(st, g) : '') +
     (st.note ? '<div class="note">' + md(st.note, g) + '</div>' : '') +
     '<div class="refs">' + refBtns(st.refs) + '</div></div></article>';
 }

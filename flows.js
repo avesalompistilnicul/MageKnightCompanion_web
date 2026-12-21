@@ -59,9 +59,9 @@ function setupSteps(g) {
     refs: [['core', 3, 'Fame and Reputation board']] });
 
   steps.push({ title: 'Enemy and Ruin tokens', icon: 'orcs',
-    body: 'Sort the round [[enemy-token|enemy tokens]] and hexagonal [[ruins|Ruins tokens]] by their backs into seven face down piles, with room for a discard pile next to each. If a pile runs out, reshuffle its discards.',
-    list: ['Green: [[orcs|Orc Marauders]] (rampaging)', 'Gray: [[keep|Keep]] garrisons', 'Violet: [[magetower|Mage Tower]] defenders', 'Brown: monsters for [[dungeon|Dungeons]], [[tomb|Tombs]], [[monsterden|Monster Dens]] and [[spawning|Spawning Grounds]]', 'Red: [[draconum|Draconum]]', 'White: [[city|City]] garrisons', 'Yellow hexes: [[ruins|Ancient Ruins]]',
-      s.tezla ? 'Shades of Tezla: sort the faction tokens of the required faction(s) into separate piles (put a mana token next to each pile to tell them apart). Shuffle the two sets of [[faction-token|faction tokens]] face down.' : null].filter(Boolean),
+    body: 'Sort the round [[enemy-token|enemy tokens]] and hexagonal [[ruins|Ruins tokens]] by their backs into seven face down piles, with room for a discard pile next to each:',
+    list: ['Green: [[orcs|Orc Marauders]] (rampaging)', 'Gray: [[keep|Keep]] garrisons', 'Violet: [[magetower|Mage Tower]] defenders', 'Brown: monsters for [[dungeon|Dungeons]], [[tomb|Tombs]], [[monsterden|Monster Dens]] and [[spawning|Spawning Grounds]]', 'Red: [[draconum|Draconum]]', 'White: [[city|City]] garrisons', 'Yellow hexes: [[ruins|Ancient Ruins]]'].filter(Boolean),
+    note: 'If a pile runs out, reshuffle its discards.' + (s.tezla ? '<br><br>Shades of Tezla: sort the faction tokens of the required faction(s) into separate piles (put a mana token next to each pile to tell them apart). Shuffle the two sets of [[faction-token|faction tokens]] face down.' : ''),
     refs: [['core', 3, 'Enemy and Ruin token piles']] });
 
   steps.push({ title: 'Artifacts, Wounds, Spells and Advanced Actions', icon: 'special',
@@ -104,10 +104,10 @@ function setupSteps(g) {
   steps.push({ title: 'Lay out the map', icon: 'keep',
     body: 'Map shape: <b>' + m.shape + '</b>. Put the starting tile <b>' + m.start + ' side</b> up and reveal ' + (m.start === 'A' ? '<b>two</b>' : '<b>three</b>') + ' tiles from the Tile deck in the positions shown in the rulebook, oriented like the starting tile.',
     list: ['For every revealed site check its Site Description card ("When revealed"):',
-      '[[orcs|Orc Marauders]] and [[draconum|Draconum]]: draw an enemy of that colour face up.',
-      '[[keep|Keep]] gray / [[magetower|Mage Tower]] violet: draw face down (revealed by Day when a Hero is adjacent).',
-      '[[ruins|Ancient Ruins]]: a yellow token face up by Day.',
-      '[[monastery|Monastery]]: add one Advanced Action to the Unit offer.',
+      '> [[orcs|Orc Marauders]] and [[draconum|Draconum]]: draw an enemy of that colour face up.',
+      '> [[keep|Keep]] gray / [[magetower|Mage Tower]] violet: draw face down (revealed by Day when a Hero is adjacent).',
+      '> [[ruins|Ancient Ruins]]: a yellow token face up by Day.',
+      '> [[monastery|Monastery]]: add one Advanced Action to the Unit offer.',
       'Keep the Site Description cards, Scoring card, City cards and City figures within reach.'],
     refs: [['core', 14, 'MAP SHAPE'], ['core', 3, 'Map. According to the scenario description']] });
 
