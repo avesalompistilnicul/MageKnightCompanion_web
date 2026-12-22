@@ -250,7 +250,7 @@ const TERMS = {
     x: 'Six Day and six Night Tactics. Each Round, players pick one starting with the lowest Fame (ties: lower Round Order token picks first). The Tactic number sets the turn order for the Round (lowest first). Some have a one-time or once-per-Round effect.',
     ref: ['core', 4, 'Players choose Tactic cards for this Round'] },
   'round-order': { t: 'Round Order token', cat: 'Game structure',
-    x: 'Shows turn order: arranged top to bottom by Tactic number. A token turned face down (after a co-op city assault or fully attending PvP defence) means you skip your next turn and flip it back.',
+    x: 'Small rectangular token with your Hero and Shield symbol. Shows turn order: arranged top to bottom by Tactic number. A token turned face down (after a co-op city assault or fully attending PvP defence) means you skip your next turn and flip it back.',
     ref: ['core', 6, 'If your round order token is flipped then flip it back'] },
   'end-of-round': { t: 'Announcing End of the Round', cat: 'Game structure',
     x: 'Only at the start of your turn and only if your Deed deck is empty: forfeit your turn and announce it. Every other player gets exactly one more turn, then the Round ends. You <b>must</b> announce it if both deck and hand are empty. You cannot use your space’s benefits that turn.',

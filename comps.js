@@ -149,7 +149,7 @@ const COMP = {
   'skill': { pics: [['skill-front', 'Skill token front (Invocation)', 'sm'], ['skill-back', 'Skill token back (Arythea)', 'sm'], ['skill-desc', 'Skills Description card', 'full']] },
   'interactive-skill': { pics: HEROES.flatMap(h => ['competitive', 'cooperative'].map(k => ['skill-' + h.id + '-' + k, h.name + ', ' + k + ': ' + INTERACTIVE_SKILLS[h.id][k], 'sm two'])) },
   'tactics': { pics: [['tactic-backs', 'Day and Night Tactic backs'], ['early-bird', 'Early Bird: the number sets turn order']] },
-  'round-order': { pics: [['round-order', 'Round Order token (Arythea)']] },
+  'round-order': { pics: [['round-order', 'Round Order token (Arythea)', 'sm']] },
   'achievements': { pics: [['achv-card', 'Achievement Scoring card']] },
   'countryside-tile': { pics: [['tile-backs', 'Countryside (green) and Core (brown) backs'], ['start-tile', 'Starting tile, side A'], ['tile', 'Countryside tile 1'], ['tile-symbols', 'Corner symbols: Countryside (circle) and Core (star)']] },
   'explore': { pics: [['tile-backs', 'Tile backs'], ['tile-symbols', 'Match the corner symbols when placing a tile']] },
