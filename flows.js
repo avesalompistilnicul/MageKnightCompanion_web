@@ -12,7 +12,7 @@ function vdiff(g) {
   const n = realN(g), c = s.difficulty.combat[g.combatLevel || 'Daring'], r = s.difficulty.race[g.raceLevel || 'Fair'];
   return { city: c.city[n - 1], volkare: c.volkare[n - 1], wounds: r.wounds, units: r.units[n - 1], unitWord: s.difficulty.unitWord };
 }
-function isCoopOrSolo(g) { const s = scen(g); return /Solo|Cooperative|Training/.test(s.type) || realN(g) === 1; }
+function isCoopOrSolo(g) { const s = scen(g); return /Solo|Cooperative/.test(s.type) || realN(g) === 1; }
 
 /* ---------------- Setup ---------------- */
 function setupSteps(g) {
@@ -39,7 +39,7 @@ function setupSteps(g) {
     list: ['Look at the three coloured dots at the bottom of its Hero card: put one [[crystal]] of each of those colours in the Dummy’s Inventory.',
       'Shuffle its 16 Basic Actions: that is the Dummy’s Deed deck.',
       'The Dummy does not count for the number of dice or Units.',
-      n === 1 ? 'Solo: also shuffle the Dummy Hero’s Skill tokens (without its competitive interactive Skill) face down. Each time you gain a Skill, reveal one of these into the [[common-skill-offer|Common Skill offer]].' : null].filter(Boolean),
+      n === 1 ? 'Solo: also shuffle the Dummy Hero’s Skill tokens (without its competitive [[interactive-skill|interactive Skill]]) face down. Each time you gain a Skill, reveal one of these into the [[common-skill-offer|Common Skill offer]].' : null].filter(Boolean),
     refs: [['core', 15, 'After players choose their Heroes, randomly choose one']] });
 
   if (volk) steps.push({ title: 'Prepare General Volkare', art: 'legion',
@@ -111,11 +111,23 @@ function setupSteps(g) {
       'Keep the Site Description cards, Scoring card, City cards and City figures within reach.'],
     refs: [['core', 14, 'MAP SHAPE'], ['core', 3, 'Map. According to the scenario description']] });
 
+  const out = isCoopOrSolo(g) ? 'competitive' : 'cooperative', keep = out === 'competitive' ? 'cooperative' : 'competitive';
+  const helmet = { competitive: 'black helmet', cooperative: 'white helmet' };
+  const picked = g.players.filter(p => INTERACTIVE_SKILLS[p.hero]), unpicked = g.players.filter(p => !INTERACTIVE_SKILLS[p.hero]);
+  steps.push({ title: 'Remove one Skill token', icon: 'skill-interactive',
+    sub: (n === 1 ? 'Solo' : keep === 'cooperative' ? 'Cooperative' : 'Competitive') + ' game',
+    body: 'Each Hero has two [[interactive-skill|interactive Skills]], and only one is used. In a <b>' + (n === 1 ? 'solo' : keep) + '</b> game, put the <b>' + out + '</b> one (' + helmet[out] + ') back in the box.',
+    pics: picked.map(p => ['skill-' + p.hero + '-' + out, heroName(p.hero) + (n > 1 ? ' (' + p.name + ')' : '') + ': remove ' + INTERACTIVE_SKILLS[p.hero][out]]),
+    list: unpicked.map(p => esc(p.name) + ' has no Hero picked in the app: see [[interactive-skill|every Hero’s Skills]].').concat(
+      'Use the Skill Description card that shows the ' + keep + ' Skill (' + helmet[keep] + ').',
+      n === 1 && (dummy || volk) ? 'Do the same for the ' + (dummy ? 'Dummy player’s Hero' : 'extra Hero whose Skills go to the [[common-skill-offer|Common Skill offer]]') + ': see [[interactive-skill|every Hero’s Skills]].' : []),
+    refs: [['core', 3, 'Pile of Skill tokens'], ['walk', 5, 'Two of these skills are interactive skills']] });
+
   steps.push({ title: 'Each player’s area', icon: 'levelup',
     body: 'Every player sets up in front of them:',
     list: ['Hero card (Inventory in its lower part).',
       'Level tokens stacked face up, <b>1-2</b> on top (Armor 2, Hand limit 5). Put the 6th, blank one shield side up in your Unit area: your first [[command-token|Command token]].',
-      'Skill tokens: remove the ' + (isCoopOrSolo(g) ? '<b>competitive</b>' : '<b>cooperative</b>') + ' interactive Skill' + (s.tezla || volk ? ' (use the Lost Legion cooperative interactive Skills)' : '') + ', shuffle the other 10 face down.',
+      'Skill tokens: shuffle the 10 that are left face down.',
       'Shuffle your 16 Basic Actions into your Deed deck and draw <b>5</b> cards (your [[hand-limit|Hand limit]]).',
       'Keep your figure off the map: it enters through the [[portal]] on your first turn.',
       'Leave room for your play area, discard pile, Units and gained Skills.'],

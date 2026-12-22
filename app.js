@@ -69,6 +69,7 @@ function stepCard(st, g) {
   const icon = st.icon ? '<img alt="" src="assets/icons/' + st.icon + '.png">' : '';
   return '<article class="card">' + art + '<div class="body"><div class="head">' + icon + '<div><h2>' + md(st.title, g, true) + '</h2>' + (st.sub ? '<div class="sub">' + st.sub + '</div>' : '') + '</div></div>' +
     (st.body ? '<div>' + md(st.body, g) + '</div>' : '') +
+    (st.pics && st.pics.length ? picsHtml(st.pics) : '') +
     (st.list ? (st.listTitle ? '<div class="lt">' + st.listTitle + '</div>' : '') + stepList(st, g) : '') +
     (st.note ? '<div class="note">' + md(st.note, g) + '</div>' : '') +
     '<div class="refs">' + refBtns(st.refs) + '</div></div></article>';
@@ -366,9 +367,12 @@ function filterGlossary() {
 
 /* ---------- overlays ---------- */
 let ovEl = null;
+function picsHtml(pics) {
+  return '<div class="pics">' + pics.map(([f, cap, sz]) => '<figure' + (sz ? ' class="' + sz + '"' : '') + '><button class="zoom" data-zoom="' + f + '" aria-label="Enlarge ' + esc(cap) + '"><img alt="" src="assets/c/' + f + '.webp"></button><figcaption>' + esc(cap) + '</figcaption></figure>').join('') + '</div>';
+}
 function compPics(id) {
   const c = typeof COMP !== 'undefined' && COMP[id]; if (!c || !c.pics) return '';
-  return '<div class="pics">' + c.pics.map(([f, cap, sz]) => '<figure' + (sz ? ' class="' + sz + '"' : '') + '><button class="zoom" data-zoom="' + f + '" aria-label="Enlarge ' + esc(cap) + '"><img alt="" src="assets/c/' + f + '.webp"></button><figcaption>' + esc(cap) + '</figcaption></figure>').join('') + '</div>';
+  return picsHtml(c.pics);
 }
 function openCombatDemo() {
   if (document.querySelector('.demoov')) return;

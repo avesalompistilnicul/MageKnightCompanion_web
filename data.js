@@ -30,6 +30,17 @@ const HEROES = [
   { id: 'braevalar', name: 'Braevalar', box: 'tezla' }
 ];
 
+/* Each Hero's two interactive Skill tokens. Pictures: assets/c/skill-<hero>-competitive.webp and -cooperative.webp */
+const INTERACTIVE_SKILLS = {
+  arythea: { competitive: 'Healing Ritual', cooperative: 'Ritual of Pain' },
+  goldyx: { competitive: 'Source Freeze', cooperative: 'Source Opening' },
+  norowas: { competitive: 'Prayer of Weather', cooperative: 'Calming the Weather' },
+  tovak: { competitive: 'Mana Exploit', cooperative: 'Mana Overload' },
+  wolfhawk: { competitive: 'Wolf’s Howl', cooperative: 'Howl of the Pack' },
+  krang: { competitive: 'Mana Suppression', cooperative: 'Mana Enhancement' },
+  braevalar: { competitive: 'Nature’s Vengeance', cooperative: 'Nature’s Vengeance' }
+};
+
 const TERRAIN = [
   { t: 'Plains', hex: ['plains'], day: 2, night: 2 },
   { t: 'Hills', hex: ['hills'], day: 3, night: 3 },
@@ -209,6 +220,9 @@ const TERMS = {
   skill: { t: 'Skills', icon: 'skill-round', cat: 'Units & progression',
     x: '{{skill-round}} once per Round, flip face down after use. {{skill-interactive}} once per Round, lasts until the start of your next turn; put it in the centre of the table. No symbol: once per turn. Skill tokens are described on your Skill Description card.',
     ref: ['core', 5, 'Skills are represented by Skill tokens'] },
+  'interactive-skill': { t: 'Interactive Skills', icon: 'skill-interactive', cat: 'Units & progression',
+    x: 'Every Hero has two Skill tokens that affect other players, and you only play with one of them. The <b>competitive</b> one has a <b>black</b> helmet, the <b>cooperative</b> one a <b>white</b> helmet.<br><b>Cooperative or solo game:</b> remove the competitive one.<br><b>Competitive game:</b> remove the cooperative one.<br>If you forgot, discard it when you draw it and draw another token.',
+    ref: ['walk', 5, 'Two of these skills are interactive skills'] },
   'common-skill-offer': { t: 'Common Skill offer', cat: 'Units & progression',
     x: 'Skills not chosen during level ups go here; others may take them on their level up (then they take the lowest Advanced Action). In solo, each time you gain a Skill also reveal one Dummy Skill into this offer.',
     ref: ['core', 15, 'Every time your Hero has gained a Skill token'] },
