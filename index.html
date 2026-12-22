@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Mage Knight Companion</title>
-<meta name="claude:search" content="A gameplay companion for the Mage Knight Ultimate Edition board game, built for iPad. It walks players step by step through game setup, each Day and Night round, turns, movement, interaction and combat, with tappable rules terms and the bundled rulebooks opened at the highlighted section. It also keeps a log of finished games. Parchment and dark red styling in the look of the rulebooks.">
+<meta name="claude:search" content="A gameplay companion for the Mage Knight Ultimate Edition board game, built for iPad. It walks players step by step through game setup, each Day and Night round, turns, movement, interaction and combat, with tappable rules terms and the bundled rulebooks opened at the highlighted section. A strip on every game screen tracks Fame and Reputation. It also keeps a log of finished games. Parchment and dark red styling in the look of the rulebooks.">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@600;800&family=Alegreya:ital,wght@0,400;0,600;0,700;1,400&display=swap" rel="stylesheet">
@@ -190,6 +190,45 @@ table.terr td.now{background:#ffe7a6;font-weight:700}
 .zoomov{position:fixed;inset:0;z-index:200;background:#000d;display:flex;align-items:center;justify-content:center;padding:20px}
 .zoomov .zx{all:unset;cursor:zoom-out;max-width:100%;max-height:100%}
 .zoomov img{max-width:calc(100vw - 40px);max-height:calc(100vh - 40px);object-fit:contain;border-radius:6px}
+/* Fame and Reputation tracker */
+.dock{position:sticky;top:0;z-index:20;box-shadow:0 2px 10px #0007}.dock .bar{position:static;box-shadow:none;border-bottom:1px solid #8a6533}
+.tk{background:#3b2212;color:#f6e7c4;border-bottom:3px solid var(--gold);padding:6px 16px 7px}
+.tk>*{max-width:1088px;margin-inline:auto}
+.tk button,.tb-cells button,.tb-rep button{touch-action:manipulation}
+.sh{width:15px;height:20px;object-fit:contain;flex:none;filter:drop-shadow(0 1px 1px #000a)}
+.tk-row{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:18px}
+.tk-mod{display:flex;gap:6px;align-items:stretch}
+.tk-b{flex:none;width:50px;min-height:52px;border:2px solid var(--gold);border-radius:10px;background:linear-gradient(#b8291b,#7d170e);color:#fff4dc;font-size:28px;font-weight:700;line-height:1;cursor:pointer;padding:0}
+.tk-b:active{background:#5e0f08}.tk-b:disabled{opacity:.35}
+.tk-face{flex:1;display:flex;flex-direction:column;justify-content:center;gap:3px;border:0;background:none;padding:0 6px;cursor:pointer;text-align:left}
+.tk-top{display:flex;align-items:center;gap:6px;line-height:1}.tk-top img{width:22px;height:22px;object-fit:contain}
+.tk-top em{flex:1;font-style:normal;font-weight:700;font-size:16px}.tk-top strong{font-family:Cinzel,serif;font-size:25px;color:#ffd88a}
+.tk-prog{display:block;height:8px;border-radius:4px;background:#1d1007;overflow:hidden}.tk-prog i{display:block;height:100%;background:var(--gold)}
+.tk-mini{display:flex;gap:1px;height:8px}.tk-mini i{flex:1;position:relative}.tk-mini .sh{position:absolute;left:50%;top:-8px;transform:translateX(-50%);width:17px;height:23px;max-width:none;z-index:1}
+.tk-face small{font-size:14px;line-height:1.15;color:#e5c98f;white-space:nowrap}
+.tk-tabs{display:flex;gap:6px;overflow-x:auto;margin-bottom:6px}
+.tk-tabs button{flex:1 0 auto;min-height:44px;display:flex;align-items:center;justify-content:center;gap:7px;padding:0 12px;border-radius:8px;border:1px solid #8a6533;background:#24150b;color:#e5c98f;cursor:pointer;font-weight:600}
+.tk-tabs button.on{background:#6b3e1c;color:#fff4dc;border-color:var(--gold)}
+.tk-tabs span{max-width:130px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}.tk-tabs b{color:#ffd88a}.tk-tabs i{font-style:normal;font-size:15px}
+.tk-up{display:flex;flex-wrap:wrap;gap:8px;margin-top:6px}
+.tk-up button{flex:1 1 auto;min-height:44px;display:flex;align-items:center;justify-content:center;gap:8px;border:0;border-radius:8px;background:var(--gold);color:#2a1a0d;font-weight:700;padding:4px 12px;cursor:pointer}
+.tk-up img{width:20px;height:24px;object-fit:contain}
+.modal.tb{width:min(1000px,100%);padding:14px 18px 18px}.tb .head{margin-bottom:6px}
+.tb-h{display:flex;flex-wrap:wrap;align-items:baseline;gap:2px 12px;margin:8px 0 6px}.tb-h h3{color:var(--red);font-size:21px}.tb-h span{color:var(--soft)}
+.tb-rep{display:grid;grid-template-columns:repeat(15,minmax(0,1fr));gap:2px;background:#2b1712;padding:6px;border-radius:8px}
+.tb-rep button{position:relative;height:54px;border:0;color:#2a1a0d;font-weight:700;padding:0;cursor:pointer;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:1px;line-height:1.05}
+.tb-rep button:first-child{border-radius:10px 0 0 10px;color:#fff}.tb-rep button:last-child{border-radius:0 10px 10px 0}
+.tb-q{display:flex;flex-wrap:wrap;gap:6px;margin:8px 0}.tb-q .chip{padding:4px 12px;font-size:16px;min-height:44px}
+.tb-fame{background:#2b1712;border-radius:8px;padding:8px;display:grid;gap:4px}
+.tb-row{display:grid;grid-template-columns:44px minmax(0,1fr);align-items:center}
+.tb-lv{color:#f3dfae;font-family:Cinzel,serif;font-weight:800;font-size:16px;display:flex;align-items:center;gap:4px}.tb-lv img{width:17px;height:22px;object-fit:contain}
+.tb-cells{display:grid;grid-template-columns:repeat(21,minmax(0,1fr));gap:2px}
+.tb-cells button{position:relative;height:40px;border:1px solid #7a6038;border-radius:7px;background:#d6a183;color:#2a1a0d;font-size:15px;font-weight:600;padding:0;cursor:pointer;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:1px;line-height:1.05}
+.tb-cells button:nth-child(even){background:#efe3c0}
+.tb .on{outline:3px solid #ffd88a;outline-offset:-1px;z-index:1}
+.tb-cells .on span,.tb-rep .on span{font-weight:700}
+.tb-sh{display:flex;justify-content:center}.tb-sh .sh+.sh{margin-left:-6px}.tb-rep .sh{width:22px;height:29px}.tb-cells .sh{width:16px;height:21px}
+@media (max-width:600px){.tk{padding-inline:10px}.tk-row{grid-template-columns:minmax(0,1fr);gap:6px}.tk-b{min-height:46px}.tb-cells{grid-template-columns:repeat(auto-fill,minmax(36px,1fr))}.tb-rep{grid-template-columns:repeat(8,minmax(0,1fr))}.tb-rep button{border-radius:0!important}}
 </style>
 </head>
 <body>
@@ -197,6 +236,7 @@ table.terr td.now{background:#ffe7a6;font-weight:700}
 <script src="data.js"></script>
 <script src="comps.js"></script>
 <script src="flows.js"></script>
+<script src="tracker.js"></script>
 <script src="dmganim.js"></script>
 <script src="app.js"></script>
 </body>

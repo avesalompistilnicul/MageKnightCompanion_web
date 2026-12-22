@@ -1,4 +1,5 @@
-/* Mage Knight Companion: app logic. A guide, not a bookkeeper: it only remembers where you are in the flow. */
+/* Mage Knight Companion: app logic. A guide, not a bookkeeper: it only remembers where you are in the flow,
+   plus Fame and Reputation (tracker.js). */
 {
 const KEY = 'mkc.state.v1';
 const app = document.getElementById('app');
@@ -150,7 +151,7 @@ function logEv(g, text) { g.events.push({ at: Date.now(), r: g.round, text }); }
 
 function vGame() {
   const g = S.game; if (!g) { S.screen = 'home'; return vHome(); }
-  let h = bar(esc(scen(g).name), gameSub(g)) + '<main><div class="flow">';
+  let h = '<div class="dock">' + bar(esc(scen(g).name), gameSub(g)) + trackStrip(g) + '</div><main><div class="flow">';
   if (g.phase === 'setup') h += vSetup(g);
   else if (g.phase === 'prepare') h += vPrepare(g);
   else if (g.phase === 'tactics') h += vTactics(g);
@@ -328,7 +329,7 @@ function blankLog(g) {
 function today() { const d = new Date(); return d.getFullYear() + '-' + String(d.getMonth() + 1).padStart(2, '0') + '-' + String(d.getDate()).padStart(2, '0'); }
 function vLog() {
   const f = S.logForm || (S.logForm = blankLog(S.game && S.game.phase ? S.game : null));
-  let h = bar('Log the game') + '<main><div class="page"><h1>Log the game</h1>';
+  let h = '<div class="dock">' + bar('Log the game') + (S.game && S.game.phase === 'over' ? trackStrip(S.game) : '') + '</div><main><div class="page"><h1>Log the game</h1>';
   h += '<div class="grid2"><div><label class="f" for="lg-date">Date</label><input type="text" id="lg-date" data-lf="date" value="' + esc(f.date) + '"></div>' +
     '<div><label class="f" for="lg-scen">Scenario</label><select id="lg-scen" data-lf="scenario"><option value="">Choose</option>' + SCENARIOS.map(s => '<option' + (s.name === f.scenario ? ' selected' : '') + '>' + esc(s.name) + '</option>').join('') + '</select></div>' +
     '<div><label class="f" for="lg-rounds">Rounds played</label><input type="number" inputmode="numeric" id="lg-rounds" data-lf="rounds" value="' + esc(f.rounds) + '"></div>' +
@@ -411,6 +412,9 @@ function renderOverlay() {
     ovEl.className = 'ov';
     ovEl.innerHTML = '<div class="modal" role="dialog" aria-modal="true"><div class="head">' + (t.icon ? '<img alt="" src="assets/icons/' + t.icon + '.png">' : '') + '<h2>' + t.t + '</h2><button class="x" data-act="close" aria-label="Close">✕</button></div>' +
       compPics(overlay.id) + '<div>' + md(t.x, S.game && S.game.round ? S.game : null) + '</div>' + compEx(overlay.id) + compAnat(overlay.id) + '<div class="refs">' + refBtns([t.ref]) + '</div></div>';
+  } else if (overlay.type === 'track') {
+    ovEl.className = 'ov';
+    ovEl.innerHTML = trackBoard(S.game);
   } else if (overlay.type === 'books') {
     ovEl.className = 'ov';
     ovEl.innerHTML = '<div class="modal"><div class="head"><h2>Rulebooks</h2><button class="x" data-act="close" aria-label="Close">✕</button></div>' +
@@ -519,6 +523,15 @@ function turnPage(dlt) { const v = overlay; v.page = Math.max(1, Math.min(DOCS[v
 document.addEventListener('click', e => {
   const b = e.target.closest('button'); if (!b) { if (overlay && overlay.type !== 'viewer' && e.target.classList.contains('ov')) { overlay = null; renderOverlay(); } return; }
   const d = b.dataset, g = S.game;
+  if (d.act === 'trackboard') { overlay = { type: 'track' }; renderOverlay(); return; }
+  if (trackClick(g, d)) {
+    // redraw only the strip and the board, so the page keeps its scroll position and typed text
+    const attr = ['tk', 'tksel', 'tkfame', 'tkrep'].find(k => d[k]), inTb = !!b.closest('.tb'), top = document.querySelector('.tb')?.scrollTop || 0;
+    document.querySelector('.tk').outerHTML = trackStrip(g);
+    if (overlay && overlay.type === 'track') { renderOverlay(); document.querySelector('.tb').scrollTop = top; }
+    if (attr) document.querySelector((inTb ? '.tb' : '.tk') + ' [data-' + attr + '="' + d[attr] + '"]')?.focus({ preventScroll: true });
+    save(); return;
+  }
   if (d.act === 'combatdemo') { openCombatDemo(); return; }
   if (d.act === 'dmganim') { openDmgAnim(); return; }
   if (d.zoom) { const z = document.createElement('div'); z.className = 'zoomov'; z.innerHTML = '<button class="zx" aria-label="Close picture"><img alt="" src="assets/c/' + d.zoom + '.webp"></button>'; z.addEventListener('click', ev => { ev.stopPropagation(); z.remove(); }); document.body.appendChild(z); return; }
@@ -567,12 +580,12 @@ document.addEventListener('click', e => {
     totactics() { g.phase = 'tactics'; render(); window.scrollTo(0, 0); },
     toorder() { g.phase = 'order'; render(); window.scrollTo(0, 0); },
     startturns() { snap(g); g.phase = 'turns'; startRound(g); logEv(g, 'Round ' + g.round + ' turns begin'); render(); window.scrollTo(0, 0); },
-    nextturn() { snap(g); logEv(g, curP(g).name + ' finished turn'); advanceTurn(g); render(); window.scrollTo(0, 0); },
+    nextturn() { snap(g); settleLevels(g); logEv(g, curP(g).name + ' finished turn'); advanceTurn(g); render(); window.scrollTo(0, 0); },
     skipturn() { snap(g); logEv(g, curP(g).name + ' skipped a turn'); advanceTurn(g); render(); window.scrollTo(0, 0); },
     announce() { snap(g); announce(g); render(); window.scrollTo(0, 0); },
     scenend() { overlay = { type: 'confirm', title: 'Scenario end reached?', text: md(scen(g).end), yes: 'confirmscenend', yesLabel: 'Yes, final turns' }; renderOverlay(); },
     confirmscenend() { overlay = null; snap(g); scenarioEnd(g); render(); window.scrollTo(0, 0); },
-    undo() { if (!canBack(g)) return; const u = g.undo, prev = JSON.parse(u.pop()); prev.undo = u; S.game = prev; render(); window.scrollTo(0, 0); },
+    undo() { if (!canBack(g)) return; const u = g.undo, prev = JSON.parse(u.pop()); prev.undo = u; prev.track = g.track; prev.trackLog = g.trackLog; S.game = prev; render(); window.scrollTo(0, 0); },
     nextround() {
       const s = scen(g);
       if (g.round >= s.rounds(realN(g))) { g.phase = 'over'; render(); return; }
