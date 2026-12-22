@@ -57,7 +57,7 @@ function refBtns(refs) {
    An item starting with '> ' is a sub-item of the item before it. */
 function stepList(st, g) {
   const lead = (st.body || '').replace(/<[^>]*>/g, '').trim();
-  const bullets = st.sub != null ? st.sub : !!st.listTitle || /:$/.test(lead);
+  const bullets = typeof st.sub === 'boolean' ? st.sub : !!st.listTitle || /:$/.test(lead);
   const groups = [];
   st.list.forEach(x => { const sub = /^> /.test(x); if (sub && groups.length) groups[groups.length - 1].subs.push(x.slice(2)); else groups.push({ x: sub ? x.slice(2) : x, subs: [] }); });
   const subs = gr => gr.subs.length ? '<ul>' + gr.subs.map(y => '<li>' + md(y, g) + '</li>').join('') + '</ul>' : '';

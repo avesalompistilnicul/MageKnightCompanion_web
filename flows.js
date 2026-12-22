@@ -112,14 +112,14 @@ function setupSteps(g) {
     refs: [['core', 14, 'MAP SHAPE'], ['core', 3, 'Map. According to the scenario description']] });
 
   const out = isCoopOrSolo(g) ? 'competitive' : 'cooperative', keep = out === 'competitive' ? 'cooperative' : 'competitive';
-  const helmet = { competitive: 'black helmet', cooperative: 'white helmet' };
+  const symbol = { competitive: 'black head symbol', cooperative: 'white head symbol' };
   const picked = g.players.filter(p => INTERACTIVE_SKILLS[p.hero]), unpicked = g.players.filter(p => !INTERACTIVE_SKILLS[p.hero]);
   steps.push({ title: 'Remove one Skill token', icon: 'skill-interactive',
     sub: (n === 1 ? 'Solo' : keep === 'cooperative' ? 'Cooperative' : 'Competitive') + ' game',
-    body: 'Each Hero has two [[interactive-skill|interactive Skills]], and only one is used. In a <b>' + (n === 1 ? 'solo' : keep) + '</b> game, put the <b>' + out + '</b> one (' + helmet[out] + ') back in the box.',
+    body: 'Each Hero has two [[interactive-skill|interactive Skills]], and only one is used. In a <b>' + (n === 1 ? 'solo' : keep) + '</b> game, put the <b>' + out + '</b> one (' + symbol[out] + ') back in the box.',
     pics: picked.map(p => ['skill-' + p.hero + '-' + out, heroName(p.hero) + (n > 1 ? ' (' + p.name + ')' : '') + ': remove ' + INTERACTIVE_SKILLS[p.hero][out]]),
     list: unpicked.map(p => esc(p.name) + ' has no Hero picked in the app: see [[interactive-skill|every Hero’s Skills]].').concat(
-      'Use the Skill Description card that shows the ' + keep + ' Skill (' + helmet[keep] + ').',
+      'Use the Skill Description card that shows the ' + keep + ' Skill (' + symbol[keep] + ').',
       n === 1 && (dummy || volk) ? 'Do the same for the ' + (dummy ? 'Dummy player’s Hero' : 'extra Hero whose Skills go to the [[common-skill-offer|Common Skill offer]]') + ': see [[interactive-skill|every Hero’s Skills]].' : []),
     refs: [['core', 3, 'Pile of Skill tokens'], ['walk', 5, 'Two of these skills are interactive skills']] });
 

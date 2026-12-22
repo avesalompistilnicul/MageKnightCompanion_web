@@ -221,7 +221,7 @@ const TERMS = {
     x: '{{skill-round}} once per Round, flip face down after use. {{skill-interactive}} once per Round, lasts until the start of your next turn; put it in the centre of the table. No symbol: once per turn. Skill tokens are described on your Skill Description card.',
     ref: ['core', 5, 'Skills are represented by Skill tokens'] },
   'interactive-skill': { t: 'Interactive Skills', icon: 'skill-interactive', cat: 'Units & progression',
-    x: 'Every Hero has two Skill tokens that affect other players, and you only play with one of them. The <b>competitive</b> one has a <b>black</b> helmet, the <b>cooperative</b> one a <b>white</b> helmet.<br><b>Cooperative or solo game:</b> remove the competitive one.<br><b>Competitive game:</b> remove the cooperative one.<br>If you forgot, discard it when you draw it and draw another token.',
+    x: 'Every Hero has two Skill tokens that affect other players, and you only play with one of them. The <b>competitive</b> one has a <b>black</b> head symbol, the <b>cooperative</b> one a <b>white</b> head symbol.<br><b>Cooperative or solo game:</b> remove the competitive one.<br><b>Competitive game:</b> remove the cooperative one.<br>If you forgot, discard it when you draw it and draw another token.',
     ref: ['walk', 5, 'Two of these skills are interactive skills'] },
   'common-skill-offer': { t: 'Common Skill offer', cat: 'Units & progression',
     x: 'Skills not chosen during level ups go here; others may take them on their level up (then they take the lowest Advanced Action). In solo, each time you gain a Skill also reveal one Dummy Skill into this offer.',

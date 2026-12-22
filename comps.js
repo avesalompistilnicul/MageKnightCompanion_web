@@ -147,7 +147,7 @@ const COMP = {
   'village': { anat: { img: 'site-village', cap: 'Site Description card: Village', pts: [[48, 9, 'Site name'], [84, 9, 'Site icon (matches Unit recruit icons)'], [96, 40, 'What you can do here'], [4, 48, 'Quick summary icons']] } },
   'site-card': { pics: [['site-keep', 'Keep'], ['site-dungeon', 'Dungeon']], anat: { img: 'site-village', cap: 'Site Description card', pts: [[48, 9, 'Site name'], [84, 9, 'Site icon (matches Unit recruit icons)'], [96, 40, 'Rules for the site'], [4, 48, 'Quick summary icons']] } },
   'skill': { pics: [['skill-front', 'Skill token front (Invocation)', 'sm'], ['skill-back', 'Skill token back (Arythea)', 'sm'], ['skill-desc', 'Skills Description card', 'full']] },
-  'interactive-skill': { pics: HEROES.flatMap(h => ['competitive', 'cooperative'].map(k => ['skill-' + h.id + '-' + k, h.name + ', ' + k + ': ' + INTERACTIVE_SKILLS[h.id][k], 'sm'])) },
+  'interactive-skill': { pics: HEROES.flatMap(h => ['competitive', 'cooperative'].map(k => ['skill-' + h.id + '-' + k, h.name + ', ' + k + ': ' + INTERACTIVE_SKILLS[h.id][k], 'sm two'])) },
   'tactics': { pics: [['tactic-backs', 'Day and Night Tactic backs'], ['early-bird', 'Early Bird: the number sets turn order']] },
   'round-order': { pics: [['round-order', 'Round Order token (Arythea)']] },
   'achievements': { pics: [['achv-card', 'Achievement Scoring card']] },
