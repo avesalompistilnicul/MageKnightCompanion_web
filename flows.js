@@ -93,7 +93,7 @@ function setupSteps(g) {
     note: s.tactics && s.tactics(n) ? '<b>This scenario:</b> ' + s.tactics(n) : null,
     refs: [['core', 3, 'Displayed Day Tactics']] });
 
-  steps.push({ title: 'Build the Tile deck', icon: 'city',
+  steps.push({ title: 'Build the Tile deck', icon: 'city', tiles: 'build',
     body: 'Form the Tile deck for this scenario:',
     list: ['<b>' + m.countryside + '</b> [[countryside-tile|Countryside]] tiles (green back)' + (g.scenario === 'first-recon' ? ', sorted by number' : ', chosen randomly') + '.',
       '<b>' + m.city + '</b> Core city tile' + (m.city > 1 ? 's' : '') + ' and <b>' + m.noncity + '</b> Core non-city tile' + (m.noncity !== 1 ? 's' : '') + ' (brown back). Separate city tiles (city icon in the middle) from non-city ones and pick randomly unless the scenario names them.',
@@ -101,7 +101,7 @@ function setupSteps(g) {
       g.campVariant ? 'Volkare’s Camp variant: ' + g.campVariant : null].concat(mapNotes).filter(Boolean),
     refs: [['core', 3, 'Tile deck. The Scenario description says how many tiles']] });
 
-  steps.push({ title: 'Lay out the map', icon: 'keep',
+  steps.push({ title: 'Lay out the map', icon: 'keep', tiles: 'start',
     body: 'Map shape: <b>' + shapeLink(m.shape) + '</b>. Put the starting tile <b>' + m.start + ' side</b> up and reveal ' + (m.start === 'A' ? '<b>two</b>' : '<b>three</b>') + ' tiles from the Tile deck in the positions shown in the rulebook, oriented like the starting tile.',
     list: ['For every revealed site check its Site Description card ("When revealed"):',
       '> [[orcs|Orc Marauders]] and [[draconum|Draconum]]: draw an enemy of that colour face up.',

@@ -73,13 +73,14 @@ function stepCard(st, g) {
     (st.pics && st.pics.length ? picsHtml(st.pics) : '') +
     (st.list ? (st.listTitle ? '<div class="lt">' + st.listTitle + '</div>' : '') + stepList(st, g) : '') +
     (st.note ? '<div class="note">' + md(st.note, g) + '</div>' : '') +
+    (st.tiles === 'build' ? tilesSetup(g) : st.tiles === 'start' && g.tiles ? '<div style="margin-top:14px">' + tilesPanel(g, 'Reveal the starting tiles') + '</div>' : '') +
     '<div class="refs">' + refBtns(st.refs) + '</div></div></article>';
 }
 
 /* ---------- top bar ---------- */
 function bar(title, sub, extra) {
   return '<div class="bar"><button data-go="home" aria-label="Home">⌂</button><div class="ttl">' + title + (sub ? '<small>' + sub + '</small>' : '') + '</div>' +
-    (extra || '') + '<button data-act="glossary">Terms</button><button data-act="books">Rules</button>' +
+    (extra || '') + (S.screen === 'game' ? tilesBarBtn(S.game) : '') + '<button data-act="glossary">Terms</button><button data-act="books">Rules</button>' +
     (S.game && S.game.phase && S.game.phase !== 'over' ? '<button data-act="endgame">End game</button>' : '') + '</div>';
 }
 function gameSub(g) {
@@ -213,7 +214,7 @@ function vTurn(g) {
     return h + stepCard(dummyTurn(), g) + '<div class="nav">' + backBtn(g) + (g.endAnnounced || g.scenarioEnd ? '' : '<button class="big alt" data-act="announce">Dummy announces End of Round</button>') + '<span class="sp"></span><button class="big" data-act="nextturn">Next turn</button></div>';
   }
   if (p.kind === 'volkare') {
-    return h + stepCard(volkareTurn(g), g) + '<div class="nav">' + backBtn(g) + '<button class="big alt" data-act="scenend">Scenario ended</button><span class="sp"></span><button class="big" data-act="nextturn">Next turn</button></div>';
+    return h + (scen(g).volkare === 'return' ? tilesPanel(g, 'Volkare explores: reveal a tile') : '') + stepCard(volkareTurn(g), g) + '<div class="nav">' + backBtn(g) + '<button class="big alt" data-act="scenend">Scenario ended</button><span class="sp"></span><button class="big" data-act="nextturn">Next turn</button></div>';
   }
   if (t.stage === 'start') {
     const finalTurn = g.endAnnounced || g.scenarioEnd;
@@ -225,7 +226,7 @@ function vTurn(g) {
     return h;
   }
   if (t.stage === 'move') {
-    h += stepCard(moveSteps(g)[0], g) + '<div class="nav"><button class="big alt" data-stage="start">Back</button><button class="big alt" data-term="terrain"><img class="ic" alt="" src="assets/icons/move.png"> Movement costs</button><span class="sp"></span><button class="big" data-stage="action">Done moving: Action</button></div>';
+    h += tilesPanel(g, 'Explore: reveal a tile') + stepCard(moveSteps(g)[0], g) + '<div class="nav"><button class="big alt" data-stage="start">Back</button><button class="big alt" data-term="terrain"><img class="ic" alt="" src="assets/icons/move.png"> Movement costs</button><span class="sp"></span><button class="big" data-stage="action">Done moving: Action</button></div>';
     return h;
   }
   if (t.stage === 'action') {
@@ -416,6 +417,9 @@ function renderOverlay() {
   } else if (overlay.type === 'track') {
     ovEl.className = 'ov';
     ovEl.innerHTML = trackBoard(S.game);
+  } else if (overlay.type === 'tiles') {
+    ovEl.className = 'ov';
+    ovEl.innerHTML = tilesModal(S.game);
   } else if (overlay.type === 'books') {
     ovEl.className = 'ov';
     ovEl.innerHTML = '<div class="modal"><div class="head"><h2>Rulebooks</h2><button class="x" data-act="close" aria-label="Close">✕</button></div>' +
@@ -536,6 +540,7 @@ document.addEventListener('click', e => {
   if (d.act === 'combatdemo') { openDemo('combat-demo/index.html', 'Combat example'); return; }
   if (d.act === 'wedgedemo') { openDemo('wedge-demo/index.html#embed', 'Placing tiles on the Wedge map'); return; }
   if (d.act === 'dmganim') { openDmgAnim(); return; }
+  if (d.tdraw) { drawTile(g, d.tdraw); render(); return; }
   if (d.zoom) { const z = document.createElement('div'); z.className = 'zoomov'; z.innerHTML = '<button class="zx" aria-label="Close picture"><img alt="" src="assets/c/' + d.zoom + '.webp"></button>'; z.addEventListener('click', ev => { ev.stopPropagation(); z.remove(); }); document.body.appendChild(z); return; }
   if (d.term) { overlay = { type: 'term', id: d.term }; renderOverlay(); return; }
   if (d.ref) { openRef(JSON.parse(d.ref)); return; }
@@ -587,7 +592,7 @@ document.addEventListener('click', e => {
     announce() { snap(g); announce(g); render(); window.scrollTo(0, 0); },
     scenend() { overlay = { type: 'confirm', title: 'Scenario end reached?', text: md(scen(g).end), yes: 'confirmscenend', yesLabel: 'Yes, final turns' }; renderOverlay(); },
     confirmscenend() { overlay = null; snap(g); scenarioEnd(g); render(); window.scrollTo(0, 0); },
-    undo() { if (!canBack(g)) return; const u = g.undo, prev = JSON.parse(u.pop()); prev.undo = u; prev.track = g.track; prev.trackLog = g.trackLog; S.game = prev; render(); window.scrollTo(0, 0); },
+    undo() { if (!canBack(g)) return; const u = g.undo, prev = JSON.parse(u.pop()); prev.undo = u; prev.track = g.track; prev.trackLog = g.trackLog; prev.tiles = g.tiles; S.game = prev; render(); window.scrollTo(0, 0); },
     nextround() {
       const s = scen(g);
       if (g.round >= s.rounds(realN(g))) { g.phase = 'over'; render(); return; }
@@ -609,7 +614,19 @@ document.addEventListener('click', e => {
       const txt = S.history.map(logText).join('\n\n');
       navigator.clipboard?.writeText(txt).then(() => { const c = document.getElementById('copied'); if (c) c.textContent = 'Copied.'; }, () => { const c = document.getElementById('copied'); if (c) c.textContent = 'Copy was blocked.'; });
     },
-    vsearch() { viewerSearch(); }
+    vsearch() { viewerSearch(); },
+    tiles() { overlay = { type: 'tiles' }; renderOverlay(); },
+    tilesback() { returnTile(g); render(); },
+    tilesswap() { swapCity(g, picker([])); render(); },
+    tilesdrop() { delete g.tiles; render(); },
+    async tilesbuild() {
+      if (tilesBusy) return;
+      tilesBusy = true; render();
+      const { bytes, src } = await randomBytes(200);
+      tilesBusy = false;
+      if (S.game !== g || g.phase !== 'setup') { render(); return; }
+      g.tiles = buildTiles(g, picker(bytes)); g.tiles.src = src; render();
+    }
   })[a]?.();
 });
 window.addEventListener('resize', () => { if (overlay && overlay.type === 'viewer') drawViewer(); });

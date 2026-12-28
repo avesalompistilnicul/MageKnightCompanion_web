@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Mage Knight Companion</title>
-<meta name="claude:search" content="A gameplay companion for the Mage Knight Ultimate Edition board game, built for iPad. It walks players step by step through game setup, each Day and Night round, turns, movement, interaction and combat, with tappable rules terms and the bundled rulebooks opened at the highlighted section. A strip on every game screen tracks Fame and Reputation. It also keeps a log of finished games. Parchment and dark red styling in the look of the rulebooks.">
+<meta name="claude:search" content="A gameplay companion for the Mage Knight Ultimate Edition board game, built for iPad. It walks players step by step through game setup, each Day and Night round, turns, movement, interaction and combat, with tappable rules terms and the bundled rulebooks opened at the highlighted section. A strip on every game screen tracks Fame and Reputation. A tile randomizer shuffles the map tiles in the app. It also keeps a log of finished games. Parchment and dark red styling in the look of the rulebooks.">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@600;800&family=Alegreya:ital,wght@0,400;0,600;0,700;1,400&display=swap" rel="stylesheet">
@@ -213,6 +213,15 @@ table.terr td.now{background:#ffe7a6;font-weight:700}
 .tk-up{display:flex;flex-wrap:wrap;gap:8px;margin-top:6px}
 .tk-up button{flex:1 1 auto;min-height:44px;display:flex;align-items:center;justify-content:center;gap:8px;border:0;border-radius:8px;background:var(--gold);color:#2a1a0d;font-weight:700;padding:4px 12px;cursor:pointer}
 .tk-up img{width:20px;height:24px;object-fit:contain}
+.tl-box,.tl-go{margin-top:14px;border:2px solid var(--frame);border-radius:10px;background:#f8edd2;padding:14px 16px}.tl-box p{margin:8px 0}
+.tl-go{display:block;width:100%;text-align:left;margin:0;background:linear-gradient(#b8291b,#7d170e);color:#fff4dc;cursor:pointer;box-shadow:0 3px 0 #3a0c06}.tl-go:active{transform:translateY(2px);box-shadow:none}
+.tl-go b{display:block;font-family:Cinzel,serif;font-size:19px}.tl-go small{font-size:16px;color:#ffe3b0}
+.tl-left{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;margin:8px 0 12px}.tl-n{display:flex;align-items:center;gap:10px;padding:8px 12px;border-radius:10px;color:#fff8e6;line-height:1.15;font-weight:600}.tl-n.green{background:#3f5a1f}.tl-n.brown{background:#6b431d}
+.tl-n img{width:46px;flex:none}.tl-n strong{display:block;font:800 26px/1 Cinzel,serif}
+.tl-c{display:inline-block;min-width:24px;padding:1px 6px;margin-left:4px;border-radius:99px;color:#fff;text-align:center}.tl-c.g{background:#557a2a}.tl-c.b{background:#9a6229}
+.modal.tl{width:min(760px,100%)}.tl-cur{display:grid;grid-template-columns:minmax(0,3fr) minmax(0,2fr);gap:18px;align-items:center;margin-bottom:12px}.tl-cur img{width:100%;max-height:42vh;object-fit:contain;filter:drop-shadow(0 3px 5px #0007)}.tl-cur h3{font-size:clamp(24px,4vw,34px);color:var(--red)}
+.tl-out{margin-top:16px;padding-top:12px;border-top:2px solid #c3a46b}.tl-out .sp{flex:1}.tl-th{display:grid;grid-template-columns:repeat(auto-fill,minmax(92px,1fr));gap:8px;margin-top:8px}.tl-th figure{margin:0;text-align:center}.tl-th img{width:100%}.tl-th figcaption{font-size:14px;line-height:1.2}.tl-src{font-size:15px;font-style:italic;color:var(--soft);margin:12px 0 0}.tl .note .chip{margin-top:8px}
+@media (max-width:600px){.tl-n img{display:none}.tl-cur{grid-template-columns:minmax(0,1fr)}.tl-cur img{max-height:34vh}.bar{flex-wrap:wrap}.bar .ttl{flex-basis:60%}}
 .modal.tb{width:min(1000px,100%);padding:14px 18px 18px}.tb .head{margin-bottom:6px}
 .tb-h{display:flex;flex-wrap:wrap;align-items:baseline;gap:2px 12px;margin:8px 0 6px}.tb-h h3{color:var(--red);font-size:21px}.tb-h span{color:var(--soft)}
 .tb-rep{display:grid;grid-template-columns:repeat(15,minmax(0,1fr));gap:2px;background:#2b1712;padding:6px;border-radius:8px}
@@ -237,6 +246,7 @@ table.terr td.now{background:#ffe7a6;font-weight:700}
 <script src="comps.js"></script>
 <script src="flows.js"></script>
 <script src="tracker.js"></script>
+<script src="tiles.js"></script>
 <script src="dmganim.js"></script>
 <script src="app.js"></script>
 </body>
