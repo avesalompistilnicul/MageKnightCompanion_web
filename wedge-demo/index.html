@@ -1,0 +1,343 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Mage Knight wedge map tiles</title>
+<meta name="claude:search" content="An interactive, step-by-step animated guide to placing map tiles on the Mage Knight Wedge map. Countryside and Core tiles fly from the deck to legal and illegal positions, with a tick or a cross and the reason: behind the coastline, too few touching tiles, or a Core tile on a coastline lane. Ends with a try-it board where you tap any position to test it. Board-game rules tutorial with tile art on parchment.">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@600;800&family=Alegreya:ital,wght@0,400;0,600;0,700;1,400&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light;--parch:#efe1bf;--ink:#2a1a0d;--soft:#5b4128;--red:#8e1c12;--red2:#b3271a;--frame:#2e1b0e;--gold:#c08a2c;--ok:#2f6b2a;
+  --safe-t:env(safe-area-inset-top,0px);--safe-b:env(safe-area-inset-bottom,0px)}
+*{box-sizing:border-box;min-width:0}
+html,body{height:100%;margin:0}
+body{color:var(--ink);font:17px/1.45 Alegreya,Georgia,serif;background:#1a0f07;overflow:hidden;-webkit-tap-highlight-color:transparent;display:flex;flex-direction:column}
+button{font:inherit;color:inherit}
+h1,h2{font-family:Cinzel,Georgia,serif;font-weight:800;margin:0;line-height:1.1}
+.bar{display:flex;align-items:center;gap:10px;padding:calc(var(--safe-t) + 8px) 14px 8px;background:linear-gradient(#2a170b,#3b2212);color:#f3e2bb;border-bottom:3px solid var(--gold);flex:none}
+.bar h1{font-size:19px;flex:1;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.bar button{min-height:44px;min-width:44px;padding:0 12px;border:1px solid #8a6533;border-radius:10px;background:#4a2c15;color:#f6e7c4;font-weight:600;cursor:pointer}
+#close{display:none}
+.phases{display:flex;gap:4px;overflow-x:auto;padding:6px 10px;background:#24140a;flex:none;scrollbar-width:none}
+.phases span{flex:none;padding:5px 12px;border-radius:99px;font-weight:700;font-size:14px;color:#c9ad7a;border:1px solid #5a3d1d}
+.phases .on{background:var(--red);color:#fff4dc;border-color:#e0a54a}
+.wrap{flex:1;display:grid;grid-template-columns:minmax(0,1fr) 360px;min-height:0}
+#view{position:relative;overflow:hidden;background:#e9d8ae url(img/parchment.webp) center/cover;touch-action:pan-y}
+#world{position:absolute;left:0;top:0;width:0;height:0;transform-origin:0 0}
+#world svg{position:absolute;left:0;top:0;width:1px;height:1px;overflow:visible;pointer-events:none}
+.tile{position:absolute;left:-520px;top:-500px;width:1040px;height:1000px;will-change:transform}
+.tile .flip{position:absolute;inset:0;transform-style:preserve-3d}
+.tile img{position:absolute;inset:0;width:100%;height:100%;backface-visibility:hidden;-webkit-backface-visibility:hidden}
+.tile .face{transform:rotateY(180deg)}
+.tile.up .flip{transform:rotateY(180deg)}
+.tile::before{content:"";position:absolute;inset:0;background:url(img/back-green.webp) center/100% 100%;filter:brightness(0) blur(16px);opacity:.45;transform:translateY(20px)}
+#rims{z-index:1}#over{z-index:3}
+#sea{fill:#2c6478;opacity:0;transition:opacity .8s}
+.coast{fill:none;stroke:#fff3d0;stroke-width:26;stroke-dasharray:90 60;stroke-linecap:round;opacity:0;transition:opacity .8s}
+.lane{fill:none;stroke:#8e1c12;stroke-width:1000;opacity:0;transition:opacity .8s}
+.coastOn #sea{opacity:.82}.coastOn .coast{opacity:1}
+.lanesOn .lane{opacity:.13}
+.slot{fill:#fff6;stroke:#2a1a0d;stroke-width:16;stroke-dasharray:50 36}
+.slot.ok{stroke:#3f9a35;stroke-width:34;stroke-dasharray:none;fill:none}
+.slot.no{stroke:#d3301f;stroke-width:34;stroke-dasharray:none;fill:none}
+.rim{fill:none;stroke-width:26;stroke-linejoin:round}
+.rim.green{stroke:#5fae3f}.rim.brown{stroke:#c98a2b}
+.edge{fill:none;stroke:#ffc52e;stroke-width:36;stroke-linejoin:round}
+.edge.far{stroke:#4db4ff}
+.num circle{fill:#ffc52e;stroke:#2a1a0d;stroke-width:14}.num.far circle{fill:#4db4ff}
+.num text{font:800 190px Cinzel,serif;text-anchor:middle;dominant-baseline:central;fill:#2a1a0d}
+.mark circle{stroke:#fff;stroke-width:26}.mark path{fill:none;stroke:#fff;stroke-width:62;stroke-linecap:round;stroke-linejoin:round}
+.mark.ok circle{fill:#2f7d28}.mark.no circle{fill:#c02617}
+#say{position:absolute;left:50%;top:12px;transform:translateX(-50%);width:max-content;max-width:calc(100% - 24px);padding:9px 18px;border-radius:14px;background:#f8edd3;border:3px solid var(--frame);box-shadow:0 6px 18px #0008;font-weight:700;font-size:20px;line-height:1.25;text-align:center;opacity:0;transition:opacity .3s;pointer-events:none}
+#say.on{opacity:1}#say.ok{border-color:var(--ok)}#say.no{border-color:var(--red2)}
+#say.ok b{color:var(--ok)}#say.no b{color:var(--red2)}
+#deck{position:absolute;right:16px;bottom:14px;width:104px;text-align:center;font-weight:700;font-size:15px;line-height:1.2;color:#fff6e0;text-shadow:0 1px 3px #000,0 0 6px #000}
+#deck img{display:block;width:100%;filter:drop-shadow(0 3px 0 #3b2212) drop-shadow(0 6px 6px #0008)}
+#spots button{position:absolute;width:52px;height:52px;margin:-26px 0 0 -26px;border-radius:50%;border:3px solid #fff;background:#2a1a0dcc;color:#fff;font:800 24px/1 Cinzel,serif;cursor:pointer;box-shadow:0 2px 8px #0009}
+.panel{display:flex;flex-direction:column;min-height:0;background:var(--parch);border-left:3px solid var(--frame)}
+.txt{flex:1;overflow-y:auto;padding:16px 18px 8px}
+.txt .no{font-weight:700;font-size:14px;color:var(--soft)}
+.txt h2{font-size:24px;color:var(--red);margin:2px 0 10px}
+.txt p{margin:0 0 10px}.txt ul{margin:0 0 10px;padding-left:20px}.txt li{margin-bottom:4px}
+.rule{font-size:15px;color:var(--soft);border-top:1px solid #c3a46b;padding-top:6px;margin-top:6px}
+.pick{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin:0 0 8px}
+.pick button,.two button{min-height:48px;border-radius:12px;border:2px solid var(--frame);background:#fff6e0;font-weight:700;cursor:pointer;padding:4px 8px}
+.pick button[aria-pressed=true][data-c=green]{background:#3c7030;color:#fff}
+.pick button[aria-pressed=true][data-c=brown]{background:#7a4d16;color:#fff}
+.two{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin:0 0 12px}
+.two button:disabled{opacity:.45}
+.ctl{display:flex;gap:8px;align-items:center;padding:10px 14px calc(var(--safe-b) + 10px);border-top:2px solid #c3a46b;flex:none}
+.ctl button{min-height:48px;padding:0 16px;border-radius:12px;border:2px solid var(--frame);background:linear-gradient(#f1e0b5,#d9bf83);font:800 16px Cinzel,serif;cursor:pointer}
+.ctl button.go{flex:1;background:linear-gradient(#b8291b,#7d170e);color:#fff4dc}
+.ctl button:disabled{opacity:.4}
+.dots{display:flex;gap:4px;justify-content:center;padding:0 14px 6px}
+.dots i{width:9px;height:9px;border-radius:50%;background:#c3a46b}.dots .on{background:var(--red)}
+:focus-visible{outline:3px solid var(--gold);outline-offset:2px}
+@media (orientation:portrait),(max-width:900px){
+  .wrap{grid-template-columns:minmax(0,1fr);grid-template-rows:minmax(0,1.5fr) minmax(0,1fr)}
+  .panel{border-left:0;border-top:3px solid var(--frame)}
+}
+@media (max-width:600px){#say{font-size:16px;padding:6px 12px}#deck{width:72px;font-size:13px}#spots button{width:44px;height:44px;margin:-22px 0 0 -22px}}
+@media (prefers-reduced-motion:reduce){#world *,#say{transition:none!important}}
+</style>
+</head>
+<body>
+<div class="bar"><h1>Wedge map: placing tiles</h1><button id="auto" aria-pressed="false">▶ Auto</button><button id="close" aria-label="Close">✕ Close</button></div>
+<div class="phases" id="phases"></div>
+<div class="wrap">
+  <div id="view">
+    <div id="world">
+      <svg id="under" aria-hidden="true"></svg>
+      <div id="tiles"></div>
+      <svg id="rims" aria-hidden="true"></svg>
+      <svg id="over" aria-hidden="true"></svg>
+    </div>
+    <div id="spots"></div>
+    <div id="deck"><img id="deckimg" src="img/back-green.webp" alt=""><span id="decklbl"></span></div>
+    <div id="say" role="status"></div>
+  </div>
+  <div class="panel">
+    <div class="txt" id="txt"></div>
+    <div class="dots" id="dots"></div>
+    <div class="ctl"><button id="prev">◀ Back</button><button id="replay" aria-label="Replay this step">↺</button><button id="next" class="go">Next ▶</button></div>
+  </div>
+</div>
+<script src="rules.js"></script>
+<script src="steps.js"></script>
+<script>
+{
+const $ = id => document.getElementById(id), { key, near, judge } = WEDGE;
+const PH = ['Setup & coastline', 'Countryside tiles', 'Core tiles', 'Try it'];
+const NAME = { green: 'Countryside', brown: 'Core' };
+const calm = matchMedia('(prefers-reduced-motion:reduce)').matches;
+
+// ---------- geometry: a space is 346.4 wide with sides of 200; a tile is 7 spaces ----------
+const HW = 1039 / 6;                                   // half a space's width
+const at = p => [-HW * p[0] + 4 * HW * p[1], -900 * p[0] - 600 * p[1]];
+const hexes = [[0, 0], [2, 0], [-2, 0], [1, 300], [-1, 300], [1, -300], [-1, -300]].map(h => [h[0] * HW, h[1]]);
+const corner = [[0, -200], [HW, -100], [HW, 100], [0, 200], [-HW, 100], [-HW, -100]].map(c => [c[0], c[1]]);
+const sides = p => { const [x, y] = at(p), o = [];     // every space side of a tile, world coordinates
+  for (const h of hexes) corner.forEach((c, k) => { const d = corner[(k + 1) % 6]; o.push([x + h[0] + c[0], y + h[1] + c[1], x + h[0] + d[0], y + h[1] + d[1]]); });
+  return o; };
+const sid = s => [Math.round((s[0] + s[2]) / 20), Math.round((s[1] + s[3]) / 20)].join();
+const outer = p => { const all = sides(p), n = {}; all.forEach(s => n[sid(s)] = (n[sid(s)] || 0) + 1); return all.filter(s => n[sid(s)] === 1); };
+const pathOf = segs => { // chain the outer sides into one outline
+  const left = segs.slice(), close = (a, b, c, d) => Math.hypot(a - c, b - d) < 5; let s = left.shift(), d = `M${s[0]} ${s[1]}L${s[2]} ${s[3]}`, x = s[2], y = s[3];
+  while (left.length) { const i = left.findIndex(q => close(q[0], q[1], x, y)); if (i < 0) break; s = left.splice(i, 1)[0]; x = s[2]; y = s[3]; d += `L${x} ${y}`; }
+  return d + 'Z'; };
+const outline = p => pathOf(outer(p));
+const shared = (p, q) => { const b = new Set(outer(q).map(sid)); return outer(p).filter(s => b.has(sid(s))); };
+
+// the coastline runs along both lanes from the starting tile
+const FAR = 9, L0 = [-330, -250], R0 = [330, 130], run = (o, v, n) => [o[0] + v[0] * n, o[1] + v[1] * n];
+const L1 = run(L0, at([1, 0]), FAR), R1 = run(R0, at([0, 1]), FAR);
+$('under').innerHTML = `
+  <path class="lane" d="M${at([.5, 0])}L${at([FAR, 0])}"/><path class="lane" d="M${at([0, .5])}L${at([0, FAR])}"/>
+  <path id="sea" d="M${L1}L${L0}L-190 150L0 230L${R0}L${R1}L20000 12000L-14000 12000L-14000 ${L1[1]}Z"/>
+  <path class="coast" d="M${L0}L${L1}"/><path class="coast" d="M${R0}L${R1}"/>`;
+
+// tile pictures in the order they come off the deck; past the last one a tile stays face down
+const FACES = { start: ['start-a'], green: [1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11].map(n => 'green-' + n), brown: [2, 6, 1, 5, 3, 8, 4, 7].map(n => 'brown-' + n) };
+const faceFor = c => FACES[c][[...map.values()].filter(v => v === c).length];
+for (const n of ['back-green', 'back-brown', 'start-a', ...FACES.green.slice(0, 7), ...FACES.brown.slice(0, 3)]) new Image().src = `img/${n}.webp`;
+
+// ---------- pieces ----------
+let cam = { k: .2, x: 0, y: 0 };
+const map = new Map(), placed = new Map();
+function tileEl(c, up) {
+  const e = document.createElement('div'), f = faceFor(c); e.className = 'tile' + (up && f ? ' up' : '');
+  e.innerHTML = `<div class="flip">${c === 'start' ? '' : `<img src="img/back-${c}.webp" alt="">`}${f ? `<img class="face" src="img/${f}.webp" alt="">` : ''}</div>`;
+  $('tiles').append(e); return e;
+}
+function flip(e) { // turn a tile face up
+  if (!e.querySelector('.face')) return;
+  e.classList.add('up');
+  if (!calm) e.firstChild.animate([{ transform: 'rotateY(0deg)' }, { transform: 'rotateY(180deg)' }], { duration: 800, easing: 'ease-in-out' });
+}
+// a green or brown rim keeps the colour of the back visible once a tile is face up
+function rims() { $('rims').innerHTML = [...map].filter(([, c]) => c !== 'start').map(([k, c]) => `<path class="rim ${c}" d="${outline(k.split(',').map(Number))}"/>`).join(''); }
+const tf = (x, y, s = 1, r = 0) => `translate(${x}px,${y}px) scale(${s}) rotate(${r}deg)`;
+function put(p, c) { const e = tileEl(c, 1), [x, y] = at(p); e.style.transform = tf(x, y); map.set(key(p), c); placed.set(key(p), e); rims(); }
+function clear() { $('tiles').innerHTML = $('rims').innerHTML = ''; $('over').innerHTML = ''; $('spots').innerHTML = ''; map.clear(); placed.clear(); say(''); }
+function say(t, cls) { const e = $('say'); if (t) e.innerHTML = t; e.className = t ? 'on ' + (cls || '') : ''; }
+function deck(c, n) { $('deckimg').src = `img/back-${c}.webp`; $('decklbl').textContent = n; }
+
+// ---------- camera: fit the given positions, leaving room for the banner ----------
+function frame(list, quick) {
+  let a = 1e9, b = 1e9, c = -1e9, d = -1e9;
+  for (const p of list) { const [x, y] = at(p); a = Math.min(a, x - 560); c = Math.max(c, x + 560); b = Math.min(b, y - 540); d = Math.max(d, y + 540); }
+  const v = $('view'), w = v.clientWidth, h = v.clientHeight, top = 78, pad = 14;
+  const k = Math.min((w - 2 * pad) / (c - a), (h - top - pad) / (d - b), .32);
+  const to = { k, x: w / 2 - k * (a + c) / 2, y: top + (h - top - pad) / 2 - k * (b + d) / 2 };
+  const s = o => `translate(${o.x}px,${o.y}px) scale(${o.k})`, was = s(cam), e = $('world');
+  e.getAnimations().forEach(q => q.cancel());
+  cam = to; e.style.transform = s(to);
+  if (!quick && !calm) e.animate([{ transform: was }, { transform: s(to) }], { duration: 900, easing: 'ease-in-out' });
+}
+const deckAt = () => { const v = $('view').getBoundingClientRect(), r = $('deckimg').getBoundingClientRect(); return [(r.left + r.width / 2 - v.left - cam.x) / cam.k, (r.top + r.height / 2 - v.top - cam.y) / cam.k, r.width / 1040 / cam.k]; };
+
+// ---------- timeline: a new run cancels the old one ----------
+let token = 0;
+class Stop extends Error {}
+const wait = (ms, t) => new Promise((ok, no) => setTimeout(() => t === token ? ok() : no(new Stop()), calm ? Math.min(ms, 500) : ms));
+async function glide(e, from, to, ms, t) {
+  const list = [from].concat(to);
+  e.style.transform = list[list.length - 1];
+  if (!calm) e.animate(list.map(transform => ({ transform })), { duration: ms, easing: 'cubic-bezier(.45,0,.2,1)' });
+  await wait(calm ? 0 : ms, t);
+}
+const REASON = {
+  coast: () => 'Behind the coastline. No tile may go here.',
+  lane: r => `Core tiles cannot go on the ${r.lane} coastline lane.`,
+  one: () => 'A Core tile must touch at least two tiles. This touches one.',
+  string: () => 'Touches one tile, and that tile borders only one other.',
+  taken: () => 'There is already a tile here.', apart: () => 'It touches no tile.'
+};
+const okText = r => r.way === 1 ? `Touches ${['', '', 'two', 'three', 'four', 'five', 'six'][r.touch.length]} tiles.` : 'Touches one tile that borders two others.';
+const mid = (p, q) => { const a = at(p), b = at(q); return [(a[0] + b[0]) / 2, (a[1] + b[1]) / 2]; };
+const badge = (xy, n, cls = '') => `<g class="num ${cls}" transform="translate(${xy})"><circle r="150"/><text>${n}</text></g>`;
+const edges = (p, q, cls = '') => shared(p, q).map(s => `<path class="edge ${cls}" d="M${s[0]} ${s[1]}L${s[2]} ${s[3]}"/>`).join('');
+function links(r) { // what the tile touches (gold) and, for the second Countryside way, what that tile borders (blue)
+  let h = r.touch.map(q => edges(r.p, q)).join(''), n = r.touch.map((q, i) => badge(mid(r.p, q), i + 1)).join('');
+  if (r.type === 'green' && !r.behind && r.touch.length === 1) {
+    const q = r.touch[0], far = near(q).filter(z => map.has(key(z)));
+    h += `<path class="edge" d="${outline(q)}"/>` + far.map(z => edges(q, z, 'far')).join('');
+    n += far.map((z, i) => badge(mid(q, z), i + 1, 'far')).join('');
+  }
+  return h + n;
+}
+const mark = (p, ok) => `<g class="mark ${ok ? 'ok' : 'no'}" transform="translate(${at(p)})"><circle r="260"/><path d="${ok ? 'M-120 10L-35 100L130 -90' : 'M-95 -95L95 95M95 -95L-95 95'}"/></g>`;
+
+async function attempt(p, c, t, quick) {
+  const r = judge(map, p, c), [x, y] = at(p), over = $('over'), touch = links(r); // drawn before the tile joins the map
+  over.innerHTML = `<path class="slot" d="${outline(p)}"/>`; say('');
+  const e = tileEl(c), [dx, dy, ds] = deckAt(), home = tf(dx, dy, ds);
+  e.style.zIndex = 2; e.style.transform = home;
+  if (!quick) await wait(350, t);
+  await glide(e, home, tf(x, y, 1.12), quick ? 550 : 1100, t);
+  over.innerHTML = `<path class="slot" d="${outline(p)}"/>` + touch;
+  await wait(quick ? 350 : 1100, t);
+  over.innerHTML = `<path class="slot ${r.ok ? 'ok' : 'no'}" d="${outline(p)}"/>` + touch + mark(p, r.ok);
+  say(`<b>${r.ok ? 'Legal' : 'Illegal'}.</b> ` + (r.ok ? okText(r) : REASON[r.why](r)), r.ok ? 'ok' : 'no');
+  if (r.ok) {
+    map.set(key(p), c); placed.set(key(p), e);
+    await glide(e, tf(x, y, 1.12), tf(x, y), 300, t);
+    await wait(quick ? 500 : 1500, t);
+    over.innerHTML = `<path class="slot ok" d="${outline(p)}"/>` + touch; flip(e);
+    await wait(800, t);
+    e.style.zIndex = ''; rims();
+  } else {
+    await glide(e, tf(x, y, 1.12), [-1, 1, -1, 1, 0].map(q => tf(x + q * 45, y, 1.12, q * 2)), 500, t);
+    await wait(quick ? 500 : 2100, t);
+    await glide(e, tf(x, y, 1.12), home, quick ? 450 : 800, t);
+    e.remove();
+  }
+  return r;
+}
+
+// ---------- steps ----------
+let idx = 0, busy = false, colour = 'green', hist = [];
+const before = n => { const o = [[[0, 0], 'start']]; STEPS.slice(0, n).forEach(s => { (s.deal || []).forEach(p => o.push([p, 'green'])); s.plays.forEach(a => a.ok && o.push([a.p, a.c])); }); return o; };
+const viewOf = s => [...[...map.keys()].map(k => k.split(',').map(Number)), ...(s.deal || []), ...s.plays.map(a => a.p)];
+const left = c => STEPS.reduce((n, s) => n + s.plays.filter(a => a.ok && a.c === c).length, 0) - [...map].filter(([k, v]) => v === c && !['1,0', '0,1'].includes(k)).length;
+function showDeck(s) { const c = left('green') > 0 && !(s.plays[0] && s.plays[0].c === 'brown') ? 'green' : 'brown'; deck(c, 'Tile deck: ' + NAME[c]); }
+
+async function go(n) {
+  const t = ++token, s = STEPS[idx = Math.max(0, Math.min(STEPS.length - 1, n))];
+  try { sessionStorage.setItem('mkWedgeStep', idx); } catch (e) {}
+  clear(); hist = []; busy = false;
+  before(idx).forEach(([p, c]) => put(p, c));
+  $('view').classList.toggle('coastOn', !!s.coast); $('view').classList.toggle('lanesOn', !!s.lanes);
+  panel(s);
+  $('deck').style.display = s.free ? 'none' : ''; showDeck(s);
+  if (s.free) { deck(colour, ''); return board(); }
+  frame(viewOf(s));
+  try {
+    await wait(950, t);
+    for (const p of s.deal || []) {
+      const e = tileEl('green'), [dx, dy, ds] = deckAt(), [x, y] = at(p);
+      map.set(key(p), 'green'); placed.set(key(p), e);
+      await glide(e, tf(dx, dy, ds), tf(x, y), 1000, t);
+      flip(e); await wait(850, t); rims();
+    }
+    for (let i = 0; i < s.plays.length; i++) {
+      if (i) await wait(2000, t);
+      await attempt(s.plays[i].p, s.plays[i].c, t);
+      showDeck(STEPS[idx + 1] && !s.plays[i + 1] ? STEPS[idx + 1] : { plays: s.plays.slice(i + 1) });
+    }
+    if (auto) { await wait(3800, t); idx < STEPS.length - 1 ? go(idx + 1) : stopAuto(); }
+  } catch (e) { if (!(e instanceof Stop)) throw e; }
+}
+function panel(s) {
+  $('txt').innerHTML = `<div class="no">Step ${idx + 1} of ${STEPS.length} · ${PH[s.ph]}</div><h2>${s.t}</h2>${s.body}` +
+    (s.free ? `<div class="pick"><button data-c="green">Countryside (green)</button><button data-c="brown">Core (brown)</button></div><div class="two"><button id="undo">Undo</button><button id="reset">Clear the map</button></div>${s.more}` : '') +
+    `<div class="rule">${s.ref}</div>`;
+  $('txt').scrollTop = 0;
+  $('phases').innerHTML = PH.map((p, i) => `<span class="${i === s.ph ? 'on' : ''}">${p}</span>`).join('');
+  $('dots').innerHTML = STEPS.map((_, i) => `<i class="${i === idx ? 'on' : ''}"></i>`).join('');
+  $('prev').disabled = !idx; $('next').textContent = idx === STEPS.length - 1 ? 'Start over ↺' : 'Next ▶';
+  if (s.free) {
+    $('txt').querySelectorAll('[data-c]').forEach(b => b.addEventListener('click', () => { if (busy) return; colour = b.dataset.c; say(''); $('over').innerHTML = ''; board(); }));
+    $('undo').addEventListener('click', () => { if (busy || !hist.length) return; const k = hist.pop(); placed.get(k).remove(); placed.delete(k); map.delete(k); rims(); say(''); $('over').innerHTML = ''; board(); });
+    $('reset').addEventListener('click', () => { if (busy) return; clear(); hist = []; [[[0, 0], 'start'], [[1, 0], 'green'], [[0, 1], 'green']].forEach(q => put(...q)); board(); });
+  }
+}
+
+// ---------- try-it board ----------
+function board(quick) {
+  document.querySelectorAll('[data-c]').forEach(b => b.setAttribute('aria-pressed', b.dataset.c === colour));
+  $('undo').disabled = !hist.length;
+  const on = [...map.keys()].map(k => k.split(',').map(Number)), spots = new Map();
+  on.forEach(p => near(p).forEach(q => { if (!map.has(key(q)) && q[0] + q[1] >= 0) spots.set(key(q), q); }));
+  frame([...on, ...spots.values()], quick);
+  $('spots').innerHTML = [...spots.keys()].map((k, i) => `<button data-p="${k}" aria-label="Test position ${i + 1}">?</button>`).join('');
+  $('spots').querySelectorAll('button').forEach(b => {
+    const p = b.dataset.p.split(',').map(Number), [x, y] = at(p);
+    b.style.left = cam.x + x * cam.k + 'px'; b.style.top = cam.y + y * cam.k + 'px';
+    b.addEventListener('click', async () => {
+      if (busy) return; busy = true; $('spots').innerHTML = ''; const t = token;
+      deck(colour, 'Tile deck: ' + NAME[colour]); $('deck').style.display = '';
+      try {
+        const r = await attempt(p, colour, t, true); if (r.ok) hist.push(key(p));
+        await wait(r.ok ? 900 : 300, t);
+        busy = false; $('deck').style.display = 'none'; $('over').innerHTML = ''; board();
+      } catch (e) { if (!(e instanceof Stop)) throw e; }
+    });
+  });
+}
+
+// ---------- controls ----------
+let auto = false;
+function stopAuto() { auto = false; $('auto').textContent = '▶ Auto'; $('auto').setAttribute('aria-pressed', 'false'); }
+const move = n => { stopAuto(); go(n >= STEPS.length ? 0 : n); };
+$('next').addEventListener('click', () => move(idx + 1));
+$('prev').addEventListener('click', () => move(idx - 1));
+$('replay').addEventListener('click', () => go(idx));
+$('auto').addEventListener('click', () => {
+  if (auto) return stopAuto();
+  auto = true; $('auto').textContent = '❚❚ Pause'; $('auto').setAttribute('aria-pressed', 'true');
+  go(idx === STEPS.length - 1 ? 0 : idx);
+});
+addEventListener('keydown', e => { if (e.key === 'ArrowRight') move(idx + 1); else if (e.key === 'ArrowLeft' && idx) move(idx - 1); });
+let sx = null;
+$('view').addEventListener('touchstart', e => { sx = e.touches[0].clientX; }, { passive: true });
+$('view').addEventListener('touchend', e => { if (sx == null) return; const d = e.changedTouches[0].clientX - sx; sx = null; if (STEPS[idx].free) return; if (d < -60) move(idx + 1); else if (d > 60 && idx) move(idx - 1); });
+
+// embedded in the companion app: same message as the combat walkthrough, so the same overlay closes it
+if (location.hash === '#embed') {
+  $('close').style.display = 'inline-block';
+  $('close').addEventListener('click', () => { try { window.parent.postMessage({ type: 'mk-combat-close' }, '*'); } catch (e) {} });
+}
+let saved = 0; try { saved = +sessionStorage.getItem('mkWedgeStep') || 0; } catch (e) {}
+let first = true;
+const ro = new ResizeObserver(() => { if (first) { first = false; return; } if (STEPS[idx].free) { if (!busy) board(true); } else frame(viewOf(STEPS[idx]), true); });
+ro.observe($('view'));
+const boot = d => go(d && d.step != null ? d.step : saved);
+window.claude?.hot?.snapshot?.(() => ({ step: idx }));
+window.claude?.hot?.ready ? window.claude.hot.ready(boot) : boot(window.claude?.hot?.data ?? {});
+}
+</script>
+</body>
+</html>

@@ -375,10 +375,11 @@ function compPics(id) {
   const c = typeof COMP !== 'undefined' && COMP[id]; if (!c || !c.pics) return '';
   return picsHtml(c.pics);
 }
-function openCombatDemo() {
+const WEDGE_DEMO_BTN = '<button class="chip demo" data-act="wedgedemo"><img class="ic" alt="" src="assets/icons/move.png"> Watch where tiles may go, step by step</button>';
+function openDemo(src, title) {
   if (document.querySelector('.demoov')) return;
   const z = document.createElement('div'); z.className = 'demoov';
-  z.innerHTML = '<iframe src="combat-demo/index.html" title="Combat example"></iframe>';
+  z.innerHTML = '<iframe src="' + src + '" title="' + title + '"></iframe>';
   document.body.appendChild(z);
 }
 window.addEventListener('message', e => { if (e.data && e.data.type === 'mk-combat-close') { const z = document.querySelector('.demoov'); if (z) z.remove(); } });
@@ -411,7 +412,7 @@ function renderOverlay() {
     linked = new Set([overlay.id]);
     ovEl.className = 'ov';
     ovEl.innerHTML = '<div class="modal" role="dialog" aria-modal="true"><div class="head">' + (t.icon ? '<img alt="" src="assets/icons/' + t.icon + '.png">' : '') + '<h2>' + t.t + '</h2><button class="x" data-act="close" aria-label="Close">✕</button></div>' +
-      compPics(overlay.id) + '<div>' + md(t.x, S.game && S.game.round ? S.game : null) + '</div>' + compEx(overlay.id) + compAnat(overlay.id) + '<div class="refs">' + refBtns([t.ref]) + '</div></div>';
+      compPics(overlay.id) + (overlay.id === 'map-wedge' ? WEDGE_DEMO_BTN : '') + '<div>' + md(t.x, S.game && S.game.round ? S.game : null) + '</div>' + compEx(overlay.id) + compAnat(overlay.id) + '<div class="refs">' + refBtns([t.ref]) + '</div></div>';
   } else if (overlay.type === 'track') {
     ovEl.className = 'ov';
     ovEl.innerHTML = trackBoard(S.game);
@@ -532,7 +533,8 @@ document.addEventListener('click', e => {
     if (attr) document.querySelector((inTb ? '.tb' : '.tk') + ' [data-' + attr + '="' + d[attr] + '"]')?.focus({ preventScroll: true });
     save(); return;
   }
-  if (d.act === 'combatdemo') { openCombatDemo(); return; }
+  if (d.act === 'combatdemo') { openDemo('combat-demo/index.html', 'Combat example'); return; }
+  if (d.act === 'wedgedemo') { openDemo('wedge-demo/index.html#embed', 'Placing tiles on the Wedge map'); return; }
   if (d.act === 'dmganim') { openDmgAnim(); return; }
   if (d.zoom) { const z = document.createElement('div'); z.className = 'zoomov'; z.innerHTML = '<button class="zx" aria-label="Close picture"><img alt="" src="assets/c/' + d.zoom + '.webp"></button>'; z.addEventListener('click', ev => { ev.stopPropagation(); z.remove(); }); document.body.appendChild(z); return; }
   if (d.term) { overlay = { type: 'term', id: d.term }; renderOverlay(); return; }
